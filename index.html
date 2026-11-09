@@ -687,6 +687,8 @@
       color: var(--text);
     }
     .cv-title-en { font-weight: 400; color: var(--text-muted); }
+    /* keeps a Japanese phrase together when a title wraps on a phone */
+    .cv-nobr { white-space: nowrap; }
     .cv-authors {
       margin-top: 3px;
       font-size: 0.86rem;
@@ -2060,6 +2062,13 @@
     <section class="cv-group" id="talks-invited" aria-labelledby="talks-invited-h">
       <h3 class="cv-heading" id="talks-invited-h">Invited Talks </h3>
       <ol class="cv-list">
+        <li class="cv-item">
+          <span class="cv-num">[4]</span>
+          <div class="cv-body">
+            <div class="cv-title">誤り耐性量子計算における<span class="cv-nobr">閾値定理の新展開</span></div>
+            <div class="cv-venue"><a href="https://ken.ieice.org/ken/program/index.php?tgs_regid=6e9506e1fe3dc281b2ef04ed3dc780ca862677b6d5bafa44a20bf3acf7304125&amp;tgid=IEICE-QIT" target="_blank" rel="noopener noreferrer">第55回量子情報技術研究会 (QIT55)</a>, 立命館大学 大阪いばらきキャンパス, 2026年11月6日</div>
+          </div>
+        </li>
         <li class="cv-item">
           <span class="cv-num">[3]</span>
           <div class="cv-body">
