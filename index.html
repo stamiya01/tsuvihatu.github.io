@@ -687,8 +687,10 @@
       color: var(--text);
     }
     .cv-title-en { font-weight: 400; color: var(--text-muted); }
-    /* keeps a Japanese phrase together when a title wraps on a phone */
+    /* keeps a Japanese phrase (or a formula) together when a title wraps on a phone */
     .cv-nobr { white-space: nowrap; }
+    /* subscripts in formulas (e.g. log₂ n) without stretching the line height */
+    sub { position: relative; bottom: -0.25em; font-size: 75%; line-height: 0; vertical-align: baseline; }
     .cv-authors {
       margin-top: 3px;
       font-size: 0.86rem;
@@ -1133,6 +1135,20 @@
     <div class="news-scroll-wrap">
     <div class="news-scroll" id="news-scroll" tabindex="0" aria-label="News (scrollable)">
     <ul class="news-list">
+      <li class="news-item">
+        <div class="news-date">2026.12</div>
+        <div class="news-content">
+          <div class="news-main-text">New preprint on the depth of Clifford circuits</div>
+          <div class="news-sub">
+            "The worst-case depth of Clifford circuits is asymptotically <span class="cv-nobr">4<i>n</i>/log<sub>2</sub> <i>n</i></span>" を arXiv にアップロードしました。全結合・補助量子ビットなしの設定で、任意の <i>n</i> 量子ビット Clifford 演算子を CNOT 層の深さ <span class="cv-nobr">(4+<i>o</i>(1))<i>n</i>/log<sub>2</sub> <i>n</i></span> で合成できることを示し、既知の下界と合わせて最悪ケースの深さの主要係数が 4 であることを<span class="cv-nobr">確定させました。</span>
+          </div>
+          <div class="news-links">
+            <a href="https://arxiv.org/abs/2612.11583" class="news-link" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-file-pdf"></i> arXiv
+            </a>
+          </div>
+        </div>
+      </li>
       <li class="news-item">
         <div class="news-date">2026.11</div>
         <div class="news-content">
@@ -1940,6 +1956,17 @@
       <h3 class="cv-heading" id="pub-preprints-h">Preprints </h3>
       <ol class="cv-list">
         <li class="cv-item">
+          <span class="cv-num">[3]</span>
+          <div class="cv-body">
+            <div class="cv-title">The worst-case depth of Clifford circuits is asymptotically <span class="cv-nobr">4<i>n</i>/log<sub>2</sub> <i>n</i></span></div>
+            <div class="cv-authors">Shiro Tamiya</div>
+            <div class="cv-meta">
+              <div class="cv-venue"><a class="cv-cite" href="https://arxiv.org/abs/2612.11583" target="_blank" rel="noopener noreferrer">arXiv:2612.11583</a> (2026)</div>
+              <div class="pub-tags"><span class="pub-tag">Clifford circuits</span><span class="pub-tag">Circuit synthesis</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="cv-item">
           <span class="cv-num">[2]</span>
           <div class="cv-body">
             <div class="cv-title">Proof of a positive coherent-error threshold for topological quantum codes</div>
@@ -2261,7 +2288,7 @@
           <span class="cv-num">[2]</span>
           <div class="cv-body">
             <div class="cv-title">低オーバーヘッド誤り耐性量子計算</div>
-            <div class="cv-venue">QIH・MS6・Q-LEAP サマースクール 2024, サンライズ九十九里<span class="cv-note">講師</span></div>
+            <div class="cv-venue">QIH・MS6・Q-LEAP サマースクール 2024, サンライズ九十九里</div>
           </div>
         </li>
         <li class="cv-item">
@@ -2322,7 +2349,7 @@
           <div class="cv-body">
             <div class="cv-title">確率的勾配方向ベイズ最適化に基づく変分量子アルゴリズムの測定回数の削減</div>
             <div class="cv-authors">田宮 志郎, 山崎 隼汰</div>
-            <div class="cv-venue">量子情報春の学校2021, オンライン開催, 2021年3月26日〜28日<span class="cv-note">ポスター</span></div>
+            <div class="cv-venue">量子情報春の学校2021, オンライン開催, 2021年3月26日〜28日</div>
           </div>
         </li>
         <li class="cv-item">
