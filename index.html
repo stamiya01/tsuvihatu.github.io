@@ -256,12 +256,18 @@
     ================================ */
     .hero {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 200px 1fr;
       gap: 56px;
-      align-items: start;
+      align-items: center;
+    }
+    /* wide screens: the introduction has the first screen to itself */
+    @media (min-width: 901px) {
+      .hero { min-height: min(calc(100vh - 250px), 620px); align-content: center; }
+      .hero + .home-section { margin-top: 0; }
     }
 
     .hero-avatar {
+      display: block;
       width: 200px;
       height: 200px;
       object-fit: cover;
@@ -270,49 +276,35 @@
       box-shadow: var(--shadow);
     }
 
+    /* the name, the field as its subtitle, then position and links in small grey type */
     .hero-name {
       font-family: 'EB Garamond', serif;
       font-size: clamp(2.4rem, 4.5vw, 3.2rem);
       font-weight: 500;
-      margin: 0 0 4px;
-      line-height: 1.05;
+      margin: 0;
+      line-height: 1;
       letter-spacing: -0.015em;
     }
     .hero-name-jp {
+      margin-left: 0.9em;
       font-family: 'Shippori Mincho', "Yu Mincho", serif;
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      letter-spacing: 0.12em;
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
     }
-    .hero-role {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      line-height: 1.6;
+    .hero-field {
+      margin: 14px 0 26px;
+      font-family: 'EB Garamond', serif;
+      font-size: 1.45rem;
+      line-height: 1.3;
     }
-    .hero-role strong { color: var(--text); font-weight: 500; }
+    .hero-position,
+    .hero-links { margin: 0; font-size: 0.96rem; line-height: 1.7; color: var(--text-muted); }
+    /* a phrase that is not broken across lines */
+    .phrase { display: inline-block; }
 
-    .hero-statement-ja {
-      font-size: 1.02rem;
-      margin: 0 0 18px;
-      line-height: 1.85;
-      color: var(--text);
-    }
-    .hero-statement-en {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin: 0 0 32px;
-      line-height: 1.75;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 20px;
-      font-size: 0.92rem;
-    }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 6px; }
     .hero-links a,
     .news-link {
       color: var(--text-muted);
@@ -325,7 +317,6 @@
     .news-link:hover { color: var(--text); text-decoration-color: currentColor; }
 
     /* where supported, Japanese lines break between phrases */
-    .hero-statement-ja,
     .news-sub { word-break: auto-phrase; text-spacing-trim: trim-start; }
 
     /* ===============================
@@ -825,9 +816,7 @@
       .shell { padding: 0 20px; }
       .top-bar { padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
       .tab-nav { order: 3; width: 100%; padding-bottom: 4px; }
-      .hero { grid-template-columns: 1fr; gap: 32px; text-align: center; }
-      .hero-avatar { margin: 0 auto; width: 150px; height: 150px; }
-      .hero-statement-ja, .hero-statement-en { text-align: left; }
+      .hero { gap: 40px; }
       .bio-container { grid-template-columns: 1fr; gap: 36px; }
       .news-scroll { max-height: 480px; }
       .research-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -842,6 +831,14 @@
       .footer { flex-direction: column; text-align: center; }
       .lec-head { margin-bottom: 44px; }
       .lec-info > div { grid-template-columns: 76px minmax(0, 1fr); gap: 0 12px; }
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+      .hero-avatar { margin: 0 auto; width: 150px; height: 150px; }
+      .hero-name-jp { display: block; margin: 14px 0 0; }
+      .hero-field { margin: 20px 0; font-size: 1.3rem; }
+      .hero-links { justify-content: center; margin-top: 8px; }
     }
 
     @media (max-width: 640px) {
@@ -862,6 +859,7 @@
       .tab-link.active::after { left: 7px; right: 7px; }
     }
     @media (max-width: 380px) {
+      .hero-links { column-gap: 16px; }
       .tab-link { padding: 8px 5px; font-size: 0.82rem; }
       .tab-link.active::after { left: 5px; right: 5px; }
     }
@@ -915,20 +913,10 @@
         <img src="./profile.jpg" alt="Shiro Tamiya" class="hero-avatar">
       </div>
       <div class="hero-right">
-        <h1 class="hero-name">Shiro Tamiya</h1>
-        <div class="hero-name-jp">田宮 志郎</div>
-        <div class="hero-role">
-          <strong>Assistant Professor</strong><br>
-          Graduate School of Engineering, The University of Tokyo
-        </div>
+        <h1 class="hero-name">Shiro Tamiya<span class="hero-name-jp">田宮 志郎</span></h1>
+        <p class="hero-field">Quantum computation and <span class="phrase">quantum information</span></p>
 
-        <p class="hero-statement-ja">
-          量子計算と量子情報の理論を研究しています。計算・通信などの情報処理タスクにおいて、物理法則が許す究極の性能と、それを実現する方法に関心があります。
-        </p>
-        <p class="hero-statement-en">
-          I work on the theory of quantum computation and quantum information. I am interested in the ultimate performance that physics allows in computation, communication, and other information-processing tasks, and in how to achieve it.
-        </p>
-
+        <p class="hero-position">Assistant Professor, <span class="phrase">The University of Tokyo</span></p>
         <div class="hero-links">
           <a href="https://scholar.google.co.jp/citations?user=2JmONA8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
           <a href="https://www.linkedin.com/in/shiro-tamiya-3055011a4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
