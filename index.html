@@ -22,7 +22,7 @@
       } catch (e) {}
     })();
   </script>
-  <meta name="description" content="量子誤り訂正符号を中心に、量子計算・量子情報理論の研究に取り組んでいます。">
+  <meta name="description" content="量子計算・量子情報理論の研究に取り組んでいます。">
   <title>Shiro Tamiya — The University of Tokyo</title>
   <link rel="icon" href="./icon.png" type="image/png">
   <link rel="apple-touch-icon" href="./icon.png">
@@ -31,7 +31,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shirotamiya.com/">
   <meta property="og:site_name" content="田宮 志郎 (Shiro Tamiya)">
-  <meta property="og:description" content="Researcher in quantum computation and quantum information theory, focusing on fault-tolerant quantum computing and quantum error correction.">
+  <meta property="og:description" content="Researcher in quantum computation and quantum information theory.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,19 +55,7 @@
       --border-soft: #f1f0ee;
       --accent:      #1e3a8a;
       --link:        #1e3a8a;
-      --tag-bg:      #f4f4f5;
-      --tag-text:    #3f3f46;
       --shadow:      0 1px 2px rgba(15, 23, 42, 0.04);
-
-      /* research figures */
-      --fig-ink:      #27272a;
-      --fig-accent:   #1e3a8a;
-      --fig-warm:     #d97706;
-      --fig-fill:     #ffffff;
-      --fig-region-q: rgba(113, 113, 122, 0.10);
-      --fig-region-z: rgba(30, 58, 138, 0.09);
-      --fig-region-x: rgba(217, 119, 6, 0.12);
-      --award:        #b45309;
     }
 
     :root[data-theme="dark"] {
@@ -81,18 +69,7 @@
       --border-soft: #1f2127;
       --accent:      #93c5fd;
       --link:        #93c5fd;
-      --tag-bg:      #1c1f25;
-      --tag-text:    #d4d4d8;
       --shadow:      none;
-
-      --fig-ink:      #d4d4d8;
-      --fig-accent:   #93c5fd;
-      --fig-warm:     #fbbf24;
-      --fig-fill:     #0f1115;
-      --fig-region-q: rgba(228, 228, 231, 0.07);
-      --fig-region-z: rgba(147, 197, 253, 0.14);
-      --fig-region-x: rgba(251, 191, 36, 0.13);
-      --award:        #fbbf24;
     }
 
     * { box-sizing: border-box; }
@@ -330,50 +307,26 @@
       line-height: 1.75;
     }
 
-    .hero-tags-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-faint);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-    .hero-tags {
+    .hero-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 32px;
+      gap: 4px 20px;
+      font-size: 0.92rem;
     }
-    .hero-tag {
-      font-size: 0.78rem;
-      padding: 4px 12px;
-      border-radius: 4px;
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      letter-spacing: 0.01em;
-    }
-
-    .hero-socials {
-      display: flex;
-      gap: 8px;
-    }
-    .hero-social-link {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .hero-links a,
+    .news-link {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      transition: all 0.15s ease;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--text-faint);
+      text-underline-offset: 4px;
     }
-    .hero-social-link:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      text-decoration: none;
-    }
+    .hero-links a:hover,
+    .news-link:hover { color: var(--text); text-decoration-color: currentColor; }
+
+    /* where supported, Japanese lines break between phrases */
+    .hero-statement-ja,
+    .news-sub { word-break: auto-phrase; }
 
     /* ===============================
        Home sub-sections (News / Research inside Home)
@@ -394,13 +347,6 @@
       font-weight: 500;
       margin: 0;
       letter-spacing: -0.01em;
-    }
-    .home-section-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-faint);
     }
 
     /* ===============================
@@ -435,10 +381,8 @@
       display: grid;
       grid-template-columns: 110px 1fr;
       gap: 24px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 0;
     }
-    .news-item:last-child { border-bottom: none; }
     .news-date {
       font-family: 'Inter', monospace;
       font-size: 0.85rem;
@@ -458,23 +402,7 @@
       color: var(--text-muted);
       line-height: 1.6;
     }
-    .news-links {
-      display: flex;
-      gap: 14px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-    .news-link {
-      font-size: 0.78rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .news-link i { font-size: 0.85em; }
+    .news-link { margin-right: 8px; white-space: nowrap; }
 
     /* ===============================
        Biography
@@ -488,14 +416,11 @@
       font-family: 'EB Garamond', serif;
       font-size: 1.3rem;
       font-weight: 500;
-      margin: 0 0 24px;
+      margin: 0 0 8px;
       color: var(--text);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
     }
     .bio-list { list-style: none; padding: 0; margin: 0; }
-    .bio-item { padding: 14px 0; border-bottom: 1px solid var(--border-soft); }
-    .bio-item:last-child { border-bottom: none; }
+    .bio-item { padding: 10px 0; }
     .bio-period {
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -508,104 +433,63 @@
     .bio-org { font-size: 0.88rem; color: var(--text-muted); }
 
     /* ===============================
-       Research (three themes, one card each;
-       the figure lives inside the card)
+       Research (five themes: a line figure, the name,
+       and the raw links to its papers)
     ================================ */
     .research-list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .research-card {
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      border-radius: 6px;
-      padding: 28px 32px;
-    }
-    .research-card-head { margin-bottom: 16px; }
-    .research-title {
-      font-family: 'EB Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 500;
-      margin: 0 0 4px;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-    }
-    .research-title-ja {
-      font-family: 'Shippori Mincho', "Yu Mincho", serif;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-    }
-
-    /* text block and figure side by side; the figure side alternates
-       (right, left, right). The figure panel hugs its drawing. */
-    .research-card-body {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 40px;
-      align-items: center;
-    }
-    .research-card--figure-left .research-card-body { grid-template-columns: auto minmax(0, 1fr); }
-    .research-card--figure-left .research-figure { order: -1; }
-    .research-card-body .research-text { max-width: 520px; }
-
-    .research-figure {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px 32px;
       margin: 0;
-      min-width: 0;
-      background: var(--bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      padding: 20px 22px;
+      padding: 0;
+      list-style: none;
     }
-    .research-figure .fig {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .research-card-body .research-figure .fig {
-      height: 300px;
-      width: auto;
-      max-width: 100%;
-    }
-
-    /* 01: the logical circuit is very wide, so its figure takes two thirds of the card */
-    .research-card--wide .research-card-body { grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); }
-    .research-card--wide .research-card-body .research-figure .fig { width: 100%; height: auto; }
-
-    .research-text { min-width: 0; }
-    .research-desc-ja {
-      font-size: 0.95rem;
-      line-height: 1.85;
-      margin: 0 0 8px;
+    .research-title {
+      margin: 14px 0 0;
+      font-size: 0.94rem;
+      font-weight: 500;
+      line-height: 1.5;
       color: var(--text);
     }
-    .research-desc-en {
+    .research-title-en, .research-title-ja { display: block; }
+    .research-title-ja {
       font-size: 0.86rem;
-      line-height: 1.7;
-      margin: 0;
+      font-weight: 400;
       color: var(--text-muted);
     }
+    .research-links {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1.8;
+    }
+    .research-links a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    .research-links a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
-    /* figure primitives (colours follow the theme) */
-    .fig .fg-wire      { stroke: var(--fig-ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .fig .fg-wire-thin { stroke-width: 1.5; }
-    .fig .fg-box       { fill: var(--fig-fill); stroke: var(--fig-ink); stroke-width: 2; }
-    .fig .fg-text      { fill: var(--fig-ink); font-family: 'EB Garamond', 'Times New Roman', serif; font-weight: 500; }
-    .fig .fg-italic    { font-style: italic; font-weight: 400; }
-    .fig .fg-sub       { font-style: normal; }
-    .fig .fg-wire-label { font-style: normal; opacity: 0.6; }
-    .fig .fg-bar       { stroke: var(--fig-ink); stroke-width: 1.6; stroke-linecap: round; }
-    .fig .fg-dot       { fill: var(--fig-ink); }
-    .fig .fg-bolt      { fill: var(--fig-warm); stroke: var(--fig-fill); stroke-width: 3; paint-order: stroke; stroke-linejoin: round; }
-    .fig .fg-edge      { fill: none; stroke: var(--fig-ink); stroke-width: 1.1; opacity: 0.38; }
-    .fig .fg-edge-strong { opacity: 0.62; stroke-width: 1.3; }
-    .fig .fg-q         { fill: var(--fig-accent); }
-    .fig .fg-x         { fill: var(--fig-warm); }
-    .fig .fg-region-q  { fill: var(--fig-region-q); }
-    .fig .fg-region-z  { fill: var(--fig-region-z); }
-    .fig .fg-region-x  { fill: var(--fig-region-x); }
-    .fig .fg-tint      { fill: var(--fig-accent); }
+    /* line figures: one ink, the text colour of the theme */
+    .fig { display: block; width: 100%; max-width: 360px; height: auto; }
+    .fig path { fill: none; stroke: var(--text); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
+    .fig .lo { stroke-width: 0.7; opacity: 0.4; }
+    .fig .hi { stroke-width: 1.7; opacity: 1; }
+    .fig .dot { fill: var(--text); stroke: none; opacity: 1; }
+    .fig .hole { fill: var(--bg); }
+    .fig text { fill: var(--text); font: 400 12.5px 'EB Garamond', 'Times New Roman', serif; }
+    .fig .i { font-style: italic; }
+    .fig .eq { font-size: 20px; }
+    .fig .big { font-size: 26px; }
+    .fig .s { font-size: 10.5px; }
+    .fig .box { fill: var(--bg); opacity: 1; stroke-opacity: 0.9; }
+    .fig .bolt { fill: var(--text); stroke: var(--bg); stroke-width: 3; paint-order: stroke; opacity: 1; }
+    .fig .wv { stroke-width: 1.4; opacity: 1; }
+    .fig .lb { font-size: 20px; }
 
     /* ===============================
        Structured lists: Publications / Talks / Awards
@@ -666,10 +550,9 @@
       display: grid;
       grid-template-columns: 40px minmax(0, 1fr);
       gap: 0 18px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 0;
     }
-    .cv-item:last-child { border-bottom: none; }
+    .cv-item:first-child { padding-top: 18px; }
     .cv-num {
       padding-top: 3px;
       text-align: right;
@@ -738,31 +621,7 @@
     .cv-journal { font-style: italic; }
     .cv-vol { font-weight: 600; }
     .cv-sep { margin: 0 9px; color: var(--text-faint); }
-    .cv-venue a.cv-link {
-      color: var(--accent);
-      font-size: 0.82rem;
-      text-decoration: none;
-    }
-    .cv-venue a.cv-link:hover { text-decoration: underline; }
-
-    .cv-note {
-      display: inline-block;
-      margin-left: 8px;
-      padding: 0 8px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      line-height: 1.7;
-      color: var(--text-muted);
-      vertical-align: 1px;
-      white-space: nowrap;
-    }
-    .cv-note--award {
-      color: var(--award);
-      border-color: color-mix(in srgb, var(--award), transparent 55%);
-    }
+    .cv-venue a.cv-link { font-size: 0.84rem; }
 
     .pub-tags {
       display: flex;
@@ -770,15 +629,8 @@
       gap: 5px;
       justify-content: flex-end;
     }
-    .pub-tag {
-      background: var(--tag-bg);
-      padding: 2px 9px;
-      border-radius: 3px;
-      font-size: 0.7rem;
-      color: var(--tag-text);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
+    .pub-tag { font-size: 0.8rem; color: var(--text-faint); }
+    .pub-tag:not(:last-child)::after { content: ","; }
 
     /* ===============================
        Teaching (content in Japanese only)
@@ -919,26 +771,20 @@
     /* ===============================
        Contact
     ================================ */
-    .contact-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px;
-      padding: 36px 32px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+    .contact-info { margin-top: -16px; }
+    .contact-info .lec-aside { word-break: keep-all; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .contact-info a,
+    .contact-map-link a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--text-faint);
+      text-underline-offset: 4px;
     }
-    .contact-col h4 {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-muted);
-      margin: 0 0 12px;
-      font-weight: 600;
-    }
-    .contact-col p { margin: 0; font-size: 0.95rem; line-height: 1.65; }
-    .contact-links a { margin-right: 14px; display: inline-block; }
-
+    .contact-info a:hover,
+    .contact-map-link a:hover { text-decoration-color: currentColor; }
+    .contact-map-link { margin: 12px 0 0; font-size: 0.86rem; color: var(--text-muted); }
     .contact-map {
       margin-top: 32px;
       border: 1px solid var(--border);
@@ -951,23 +797,6 @@
       width: 100%;
       height: 320px;
       border: 0;
-    }
-    .contact-map-foot {
-      padding: 12px 18px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-top: 1px solid var(--border-soft);
-      flex-wrap: wrap;
-    }
-    .contact-map-foot a {
-      font-weight: 500;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
     }
 
     /* ===============================
@@ -998,27 +827,16 @@
       .tab-nav { order: 3; width: 100%; padding-bottom: 4px; }
       .hero { grid-template-columns: 1fr; gap: 32px; text-align: center; }
       .hero-avatar { margin: 0 auto; width: 150px; height: 150px; }
-      .hero-socials { justify-content: center; }
+      .hero-statement-ja, .hero-statement-en { text-align: left; }
       .bio-container { grid-template-columns: 1fr; gap: 36px; }
-      .research-card { padding: 22px 18px 22px; }
-      .research-card-body,
-      .research-card--wide .research-card-body,
-      .research-card--figure-left .research-card-body { grid-template-columns: 1fr; gap: 20px; }
-      .research-card-body .research-figure { order: 1; }
-      .research-card-body .research-text { max-width: none; }
-      .research-card-body .research-figure .fig { height: auto; width: 100%; max-height: 360px; }
-      .research-figure { padding: 16px 14px; }
-      /* keep the wide circuit legible on phones: scroll it sideways */
-      .research-figure--scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .research-figure--scroll .fig { min-width: 640px; }
       .news-scroll { max-height: 480px; }
+      .research-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cv-index { margin: -12px 0 40px; }
       .cv-group { scroll-margin-top: 136px; }
       .cv-group + .cv-group { margin-top: 52px; }
       .cv-item { grid-template-columns: 34px minmax(0, 1fr); gap: 0 10px; }
       .cv-meta { flex-direction: column; align-items: flex-start; }
       .pub-tags { justify-content: flex-start; }
-      .contact-row { grid-template-columns: 1fr; gap: 28px; padding: 28px 24px; }
       .news-item { grid-template-columns: 1fr; gap: 6px; }
       .section-header { flex-direction: column; align-items: flex-start; gap: 6px; }
       .footer { flex-direction: column; text-align: center; }
@@ -1027,6 +845,7 @@
     }
 
     @media (max-width: 640px) {
+      .research-list { grid-template-columns: minmax(0, 1fr); gap: 40px; }
       .lec-topic { flex-direction: column; gap: 2px; }
       .lec-no { width: auto; }
       .lec-table thead .lec-no { display: none; }
@@ -1104,25 +923,17 @@
         </div>
 
         <p class="hero-statement-ja">
-          量子誤り訂正符号を中心に、量子計算・量子情報理論の研究に取り組んでいます。
+          量子計算と量子情報の理論を研究しています。自然法則が計算・通信に課す原理的な限界と、そこに迫る方法に関心があります。
         </p>
         <p class="hero-statement-en">
-          I am a researcher in the field of quantum computation and quantum information theory. My current work primarily focuses on Quantum Error Correction (QEC) and Fault-Tolerant Quantum Computing (FTQC).
+          I work on the theory of quantum computation and quantum information. I am interested in the fundamental limits nature imposes on computation and communication, and in ways to approach them.
         </p>
 
-        <div class="hero-socials">
-          <a href="https://scholar.google.co.jp/citations?user=2JmONA8AAAAJ" class="hero-social-link" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-graduation-cap"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/shiro-tamiya-3055011a4" class="hero-social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="https://x.com/Shiro_Tamiya" class="hero-social-link" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-x-twitter"></i>
-          </a>
-          <a href="mailto:shiro.tamiya01@gmail.com" class="hero-social-link" aria-label="Email">
-            <i class="fa-regular fa-envelope"></i>
-          </a>
+        <div class="hero-links">
+          <a href="https://scholar.google.co.jp/citations?user=2JmONA8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/shiro-tamiya-3055011a4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/Shiro_Tamiya" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="mailto:shiro.tamiya01@gmail.com">Email</a>
         </div>
       </div>
     </div>
@@ -1140,12 +951,8 @@
         <div class="news-content">
           <div class="news-main-text">New preprint on the depth of Clifford circuits</div>
           <div class="news-sub">
-            "The worst-case depth of Clifford circuits is asymptotically <span class="cv-nobr">4<i>n</i>/log<sub>2</sub> <i>n</i></span>" を arXiv にアップロードしました。全結合・補助量子ビットなしの設定で、任意の <i>n</i> 量子ビット Clifford 演算子を CNOT 層の深さ <span class="cv-nobr">(4+<i>o</i>(1))<i>n</i>/log<sub>2</sub> <i>n</i></span> で合成できることを示し、既知の下界と合わせて最悪ケースの深さの主要係数が 4 であることを<span class="cv-nobr">確定させました。</span>
-          </div>
-          <div class="news-links">
-            <a href="https://arxiv.org/abs/2612.11583" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-file-pdf"></i> arXiv
-            </a>
+            Clifford 回路の最悪ケースの深さを、主要項の係数まで決定しました。
+            <a href="https://arxiv.org/abs/2612.11583" class="news-link" target="_blank" rel="noopener noreferrer">arXiv</a>
           </div>
         </div>
       </li>
@@ -1154,15 +961,9 @@
         <div class="news-content">
           <div class="news-main-text">Accepted as a contributed talk at QIP 2027</div>
           <div class="news-sub">
-            "Proof of a positive coherent-error threshold for topological quantum codes" が QIP 2027 の contributed talk に<span class="cv-nobr">採択されました。</span>
-          </div>
-          <div class="news-links">
-            <a href="https://qipconference.org/2027/" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-globe"></i> QIP 2027
-            </a>
-            <a href="https://arxiv.org/abs/2609.20708" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-file-pdf"></i> arXiv
-            </a>
+            コヒーレントエラーの閾値に関する論文が、2027年2月の QIP (シンガポール) の口頭発表に採択されました。
+            <a href="https://qipconference.org/2027/" class="news-link" target="_blank" rel="noopener noreferrer">QIP 2027</a>
+            <a href="https://arxiv.org/abs/2609.20708" class="news-link" target="_blank" rel="noopener noreferrer">arXiv</a>
           </div>
         </div>
       </li>
@@ -1171,12 +972,8 @@
         <div class="news-content">
           <div class="news-main-text">New preprint on coherent-error thresholds</div>
           <div class="news-sub">
-            "Proof of a positive coherent-error threshold for topological quantum codes" を arXiv にアップロードしました。表面符号を含むトポロジカル符号に対して、コヒーレントな Z 回転エラーに関する閾値の存在を証明しました。
-          </div>
-          <div class="news-links">
-            <a href="https://arxiv.org/abs/2609.20708" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-file-pdf"></i> arXiv
-            </a>
+            表面符号を含むトポロジカル符号に対して、コヒーレントな Z 回転エラーに関する閾値の存在を証明しました。
+            <a href="https://arxiv.org/abs/2609.20708" class="news-link" target="_blank" rel="noopener noreferrer">arXiv</a>
           </div>
         </div>
       </li>
@@ -1184,11 +981,9 @@
         <div class="news-date">2026.06</div>
         <div class="news-content">
           <div class="news-main-text">Started as Assistant Professor at UTokyo</div>
-          <div class="news-sub">東京大学工学系研究科 助教 (小芦研) に着任しました。</div>
-          <div class="news-links">
-            <a href="http://www.qi.t.u-tokyo.ac.jp/" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-link"></i> Lab Page
-            </a>
+          <div class="news-sub">
+            東京大学工学系研究科 助教 (小芦研) に着任しました。
+            <a href="http://www.qi.t.u-tokyo.ac.jp/" class="news-link" target="_blank" rel="noopener noreferrer">Lab Page</a>
           </div>
         </div>
       </li>
@@ -1196,11 +991,9 @@
         <div class="news-date">2026.01</div>
         <div class="news-content">
           <div class="news-main-text">Featured in Phys.org</div>
-          <div class="news-sub">研究成果が Phys.org で紹介されました。</div>
-          <div class="news-links">
-            <a href="https://phys.org/news/2026-01-fault-tolerant-quantum-protocol-efficiently.html" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-newspaper"></i> Phys.org
-            </a>
+          <div class="news-sub">
+            研究成果が Phys.org で紹介されました。
+            <a href="https://phys.org/news/2026-01-fault-tolerant-quantum-protocol-efficiently.html" class="news-link" target="_blank" rel="noopener noreferrer">Phys.org</a>
           </div>
         </div>
       </li>
@@ -1209,15 +1002,9 @@
         <div class="news-content">
           <div class="news-main-text">Published in Nature Physics</div>
           <div class="news-sub">
-            "Fault-tolerant quantum computation with polylogarithmic time and constant space overheads" が Nature Physics から出版されました。
-          </div>
-          <div class="news-links">
-            <a href="https://www.nature.com/articles/s41567-025-03102-5" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-file-lines"></i> Article
-            </a>
-            <a href="https://www.t.u-tokyo.ac.jp/press/pr2025-11-26-002" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-bullhorn"></i> Press Release
-            </a>
+            定数空間・対数多項式時間オーバーヘッドの誤り耐性量子計算に関する論文です。
+            <a href="https://www.nature.com/articles/s41567-025-03102-5" class="news-link" target="_blank" rel="noopener noreferrer">Article</a>
+            <a href="https://www.t.u-tokyo.ac.jp/press/pr2025-11-26-002" class="news-link" target="_blank" rel="noopener noreferrer">Press Release</a>
           </div>
         </div>
       </li>
@@ -1226,12 +1013,8 @@
         <div class="news-content">
           <div class="news-main-text">New preprint on decoding of quantum LDPC codes</div>
           <div class="news-sub">
-            "Degeneracy Cutting: A Local and Efficient Post-Processing for Belief Propagation Decoding of Quantum LDPC Codes" を arXiv にアップロードしました。
-          </div>
-          <div class="news-links">
-            <a href="https://arxiv.org/abs/2510.08695" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-file-pdf"></i> arXiv
-            </a>
+            量子 LDPC 符号の BP 復号に使う、局所的で効率のよい後処理の手法を提案しました。
+            <a href="https://arxiv.org/abs/2510.08695" class="news-link" target="_blank" rel="noopener noreferrer">arXiv</a>
           </div>
         </div>
       </li>
@@ -1240,15 +1023,9 @@
         <div class="news-content">
           <div class="news-main-text">Best Paper Award at TQC 2025</div>
           <div class="news-sub">
-            "Polylog-time- and constant-space-overhead fault-tolerant quantum computation with quantum low-density parity-check codes" が TQC 2025 Best Paper Award を受賞しました。
-          </div>
-          <div class="news-links">
-            <a href="https://tqc.iaqi.org/2025/" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-globe"></i> TQC 2025
-            </a>
-            <a href="https://arxiv.org/abs/2411.03683" class="news-link" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-file-pdf"></i> arXiv
-            </a>
+            TQC 2025 の Best Paper Award を受賞しました。
+            <a href="https://tqc.iaqi.org/2025/" class="news-link" target="_blank" rel="noopener noreferrer">TQC 2025</a>
+            <a href="https://arxiv.org/abs/2411.03683" class="news-link" target="_blank" rel="noopener noreferrer">arXiv</a>
           </div>
         </div>
       </li>
@@ -1316,627 +1093,132 @@
       <div class="home-section-header">
         <h2 class="home-section-title">Research</h2>
       </div>
-      <div class="research-list">
-
-        <article class="research-card research-card--wide">
-          <div class="research-card-body">
-            <div class="research-text">
-            <div class="research-card-head">
-              <h3 class="research-title">Fault-tolerant quantum computation</h3>
-              <div class="research-title-ja">誤り耐性量子計算</div>
-            </div>
-              <p class="research-desc-ja">
-                ノイズのある量子デバイス上で、任意に長い量子計算を信頼性高く実行するための理論を構築しています。
-              </p>
-              <p class="research-desc-en">
-                Building the theory of reliable quantum computation on noisy quantum devices.
-              </p>
-            </div>
-            <figure class="research-figure research-figure--scroll">
-<svg class="fig fig-circuit" viewBox="0 0 1440 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-title" preserveAspectRatio="xMidYMid meet">
-<title id="fig1-title">Fault-tolerant logical circuit with error-correction gadgets</title>
-<defs><path id="bolt" d="M20 0 L6 24 L15 24 L10 44 L30 18 L20 18 Z"/></defs>
-<line class="fg-wire" x1="92" y1="62" x2="1346" y2="62"/>
-<line class="fg-wire" x1="92" y1="128" x2="1346" y2="128"/>
-<line class="fg-wire" x1="92" y1="194" x2="1346" y2="194"/>
-<line class="fg-wire" x1="92" y1="260" x2="1346" y2="260"/>
-<line class="fg-wire" x1="92" y1="326" x2="1346" y2="326"/>
-<line class="fg-wire" x1="92" y1="392" x2="1346" y2="392"/>
-<line class="fg-wire" x1="92" y1="458" x2="1346" y2="458"/>
-<line class="fg-wire" x1="583" y1="62" x2="583" y2="128"/>
-<line class="fg-wire" x1="583" y1="194" x2="583" y2="260"/>
-<line class="fg-wire" x1="583" y1="326" x2="583" y2="392"/>
-<line class="fg-wire" x1="845" y1="128" x2="845" y2="194"/>
-<line class="fg-wire" x1="845" y1="260" x2="845" y2="326"/>
-<line class="fg-wire" x1="845" y1="392" x2="845" y2="458"/>
-<line class="fg-wire" x1="47" y1="48" x2="47" y2="76"/>
-<text class="fg-text" x="62" y="72.5" font-size="30" text-anchor="middle">0</text>
-<line class="fg-bar" x1="55" y1="45" x2="69" y2="45"/>
-<polyline class="fg-wire" points="75,48 82,62 75,76"/>
-<line class="fg-wire" x1="47" y1="114" x2="47" y2="142"/>
-<text class="fg-text" x="62" y="138.5" font-size="30" text-anchor="middle">0</text>
-<line class="fg-bar" x1="55" y1="111" x2="69" y2="111"/>
-<polyline class="fg-wire" points="75,114 82,128 75,142"/>
-<line class="fg-wire" x1="47" y1="180" x2="47" y2="208"/>
-<text class="fg-text" x="62" y="204.5" font-size="30" text-anchor="middle">0</text>
-<line class="fg-bar" x1="55" y1="177" x2="69" y2="177"/>
-<polyline class="fg-wire" points="75,180 82,194 75,208"/>
-<line class="fg-wire" x1="47" y1="246" x2="47" y2="274"/>
-<text class="fg-text" x="62" y="270.5" font-size="30" text-anchor="middle">0</text>
-<line class="fg-bar" x1="55" y1="243" x2="69" y2="243"/>
-<polyline class="fg-wire" points="75,246 82,260 75,274"/>
-<line class="fg-wire" x1="47" y1="312" x2="47" y2="340"/>
-<text class="fg-text" x="62" y="336.5" font-size="30" text-anchor="middle">0</text>
-<line class="fg-bar" x1="55" y1="309" x2="69" y2="309"/>
-<polyline class="fg-wire" points="75,312 82,326 75,340"/>
-<line class="fg-wire" x1="47" y1="378" x2="47" y2="406"/>
-<text class="fg-text" x="62" y="402.5" font-size="30" text-anchor="middle">0</text>
-<line class="fg-bar" x1="55" y1="375" x2="69" y2="375"/>
-<polyline class="fg-wire" points="75,378 82,392 75,406"/>
-<line class="fg-wire" x1="47" y1="444" x2="47" y2="472"/>
-<text class="fg-text" x="62" y="468.5" font-size="30" text-anchor="middle">0</text>
-<line class="fg-bar" x1="55" y1="441" x2="69" y2="441"/>
-<polyline class="fg-wire" points="75,444 82,458 75,472"/>
-<rect class="fg-box" x="134" y="39" width="112" height="46" rx="3"/>
-<text class="fg-text" x="190" y="71.5" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="134" y="105" width="112" height="46" rx="3"/>
-<text class="fg-text" x="190" y="137.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="134" y="171" width="112" height="46" rx="3"/>
-<text class="fg-text" x="190" y="203.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="134" y="237" width="112" height="46" rx="3"/>
-<text class="fg-text" x="190" y="269.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="134" y="303" width="112" height="46" rx="3"/>
-<text class="fg-text" x="190" y="335.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="134" y="369" width="112" height="46" rx="3"/>
-<text class="fg-text" x="190" y="401.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="134" y="435" width="112" height="46" rx="3"/>
-<text class="fg-text" x="190" y="467.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="396" y="39" width="112" height="46" rx="3"/>
-<text class="fg-text" x="452" y="71.5" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="396" y="105" width="112" height="46" rx="3"/>
-<text class="fg-text" x="452" y="137.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="396" y="171" width="112" height="46" rx="3"/>
-<text class="fg-text" x="452" y="203.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="396" y="237" width="112" height="46" rx="3"/>
-<text class="fg-text" x="452" y="269.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="396" y="303" width="112" height="46" rx="3"/>
-<text class="fg-text" x="452" y="335.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="396" y="369" width="112" height="46" rx="3"/>
-<text class="fg-text" x="452" y="401.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="396" y="435" width="112" height="46" rx="3"/>
-<text class="fg-text" x="452" y="467.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="658" y="39" width="112" height="46" rx="3"/>
-<text class="fg-text" x="714" y="71.5" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="658" y="105" width="112" height="46" rx="3"/>
-<text class="fg-text" x="714" y="137.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="658" y="171" width="112" height="46" rx="3"/>
-<text class="fg-text" x="714" y="203.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="658" y="237" width="112" height="46" rx="3"/>
-<text class="fg-text" x="714" y="269.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="658" y="303" width="112" height="46" rx="3"/>
-<text class="fg-text" x="714" y="335.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="658" y="369" width="112" height="46" rx="3"/>
-<text class="fg-text" x="714" y="401.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="658" y="435" width="112" height="46" rx="3"/>
-<text class="fg-text" x="714" y="467.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="920" y="39" width="112" height="46" rx="3"/>
-<text class="fg-text" x="976" y="71.5" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="920" y="105" width="112" height="46" rx="3"/>
-<text class="fg-text" x="976" y="137.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="920" y="171" width="112" height="46" rx="3"/>
-<text class="fg-text" x="976" y="203.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="920" y="237" width="112" height="46" rx="3"/>
-<text class="fg-text" x="976" y="269.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="920" y="303" width="112" height="46" rx="3"/>
-<text class="fg-text" x="976" y="335.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="920" y="369" width="112" height="46" rx="3"/>
-<text class="fg-text" x="976" y="401.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="920" y="435" width="112" height="46" rx="3"/>
-<text class="fg-text" x="976" y="467.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="1182" y="39" width="112" height="46" rx="3"/>
-<text class="fg-text" x="1238" y="71.5" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="1182" y="105" width="112" height="46" rx="3"/>
-<text class="fg-text" x="1238" y="137.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="1182" y="171" width="112" height="46" rx="3"/>
-<text class="fg-text" x="1238" y="203.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="1182" y="237" width="112" height="46" rx="3"/>
-<text class="fg-text" x="1238" y="269.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="1182" y="303" width="112" height="46" rx="3"/>
-<text class="fg-text" x="1238" y="335.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="1182" y="369" width="112" height="46" rx="3"/>
-<text class="fg-text" x="1238" y="401.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="1182" y="435" width="112" height="46" rx="3"/>
-<text class="fg-text" x="1238" y="467.4" font-size="27" text-anchor="middle">EC</text>
-<rect class="fg-box" x="296" y="39" width="50" height="46" rx="3"/>
-<text class="fg-text" x="321" y="71.8" font-size="28" text-anchor="middle">T</text><line class="fg-bar" x1="313" y1="47" x2="329" y2="47"/>
-<rect class="fg-box" x="1082" y="39" width="50" height="46" rx="3"/>
-<text class="fg-text" x="1107" y="71.8" font-size="28" text-anchor="middle">H</text><line class="fg-bar" x1="1099" y1="47" x2="1115" y2="47"/>
-<rect class="fg-box" x="296" y="105" width="50" height="46" rx="3"/>
-<text class="fg-text" x="321" y="137.8" font-size="28" text-anchor="middle">T</text><line class="fg-bar" x1="313" y1="113" x2="329" y2="113"/>
-<rect class="fg-box" x="1082" y="105" width="50" height="46" rx="3"/>
-<text class="fg-text" x="1107" y="137.8" font-size="28" text-anchor="middle">H</text><line class="fg-bar" x1="1099" y1="113" x2="1115" y2="113"/>
-<rect class="fg-box" x="296" y="171" width="50" height="46" rx="3"/>
-<text class="fg-text" x="321" y="203.8" font-size="28" text-anchor="middle">T</text><line class="fg-bar" x1="313" y1="179" x2="329" y2="179"/>
-<rect class="fg-box" x="1082" y="171" width="50" height="46" rx="3"/>
-<text class="fg-text" x="1107" y="203.8" font-size="28" text-anchor="middle">H</text><line class="fg-bar" x1="1099" y1="179" x2="1115" y2="179"/>
-<rect class="fg-box" x="296" y="237" width="50" height="46" rx="3"/>
-<text class="fg-text" x="321" y="269.8" font-size="28" text-anchor="middle">T</text><line class="fg-bar" x1="313" y1="245" x2="329" y2="245"/>
-<rect class="fg-box" x="1082" y="237" width="50" height="46" rx="3"/>
-<text class="fg-text" x="1107" y="269.8" font-size="28" text-anchor="middle">H</text><line class="fg-bar" x1="1099" y1="245" x2="1115" y2="245"/>
-<rect class="fg-box" x="296" y="303" width="50" height="46" rx="3"/>
-<text class="fg-text" x="321" y="335.8" font-size="28" text-anchor="middle">T</text><line class="fg-bar" x1="313" y1="311" x2="329" y2="311"/>
-<rect class="fg-box" x="1082" y="303" width="50" height="46" rx="3"/>
-<text class="fg-text" x="1107" y="335.8" font-size="28" text-anchor="middle">H</text><line class="fg-bar" x1="1099" y1="311" x2="1115" y2="311"/>
-<rect class="fg-box" x="296" y="369" width="50" height="46" rx="3"/>
-<text class="fg-text" x="321" y="401.8" font-size="28" text-anchor="middle">T</text><line class="fg-bar" x1="313" y1="377" x2="329" y2="377"/>
-<rect class="fg-box" x="1082" y="369" width="50" height="46" rx="3"/>
-<text class="fg-text" x="1107" y="401.8" font-size="28" text-anchor="middle">H</text><line class="fg-bar" x1="1099" y1="377" x2="1115" y2="377"/>
-<rect class="fg-box" x="296" y="435" width="50" height="46" rx="3"/>
-<text class="fg-text" x="321" y="467.8" font-size="28" text-anchor="middle">T</text><line class="fg-bar" x1="313" y1="443" x2="329" y2="443"/>
-<rect class="fg-box" x="1082" y="435" width="50" height="46" rx="3"/>
-<text class="fg-text" x="1107" y="467.8" font-size="28" text-anchor="middle">H</text><line class="fg-bar" x1="1099" y1="443" x2="1115" y2="443"/>
-<circle class="fg-dot" cx="583" cy="62" r="6.5"/>
-<rect class="fg-box" x="558" y="105" width="50" height="46" rx="3"/>
-<text class="fg-text" x="583" y="137.8" font-size="28" text-anchor="middle">X</text><line class="fg-bar" x1="575" y1="113" x2="591" y2="113"/>
-<circle class="fg-dot" cx="583" cy="194" r="6.5"/>
-<rect class="fg-box" x="558" y="237" width="50" height="46" rx="3"/>
-<text class="fg-text" x="583" y="269.8" font-size="28" text-anchor="middle">X</text><line class="fg-bar" x1="575" y1="245" x2="591" y2="245"/>
-<circle class="fg-dot" cx="583" cy="326" r="6.5"/>
-<rect class="fg-box" x="558" y="369" width="50" height="46" rx="3"/>
-<text class="fg-text" x="583" y="401.8" font-size="28" text-anchor="middle">X</text><line class="fg-bar" x1="575" y1="377" x2="591" y2="377"/>
-<circle class="fg-dot" cx="845" cy="128" r="6.5"/>
-<rect class="fg-box" x="820" y="171" width="50" height="46" rx="3"/>
-<text class="fg-text" x="845" y="203.8" font-size="28" text-anchor="middle">X</text><line class="fg-bar" x1="837" y1="179" x2="853" y2="179"/>
-<circle class="fg-dot" cx="845" cy="260" r="6.5"/>
-<rect class="fg-box" x="820" y="303" width="50" height="46" rx="3"/>
-<text class="fg-text" x="845" y="335.8" font-size="28" text-anchor="middle">X</text><line class="fg-bar" x1="837" y1="311" x2="853" y2="311"/>
-<circle class="fg-dot" cx="845" cy="392" r="6.5"/>
-<rect class="fg-box" x="820" y="435" width="50" height="46" rx="3"/>
-<text class="fg-text" x="845" y="467.8" font-size="28" text-anchor="middle">X</text><line class="fg-bar" x1="837" y1="443" x2="853" y2="443"/>
-<path class="fg-box" d="M1346 42 h26 a20 20 0 0 1 0 40 h-26 z"/>
-<text class="fg-text" x="1367" y="69.7" font-size="22" text-anchor="middle">Z</text>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="58.5" x2="1432" y2="58.5"/>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="65.5" x2="1432" y2="65.5"/>
-<path class="fg-box" d="M1346 108 h26 a20 20 0 0 1 0 40 h-26 z"/>
-<text class="fg-text" x="1367" y="135.7" font-size="22" text-anchor="middle">Z</text>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="124.5" x2="1432" y2="124.5"/>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="131.5" x2="1432" y2="131.5"/>
-<path class="fg-box" d="M1346 174 h26 a20 20 0 0 1 0 40 h-26 z"/>
-<text class="fg-text" x="1367" y="201.7" font-size="22" text-anchor="middle">Z</text>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="190.5" x2="1432" y2="190.5"/>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="197.5" x2="1432" y2="197.5"/>
-<path class="fg-box" d="M1346 240 h26 a20 20 0 0 1 0 40 h-26 z"/>
-<text class="fg-text" x="1367" y="267.7" font-size="22" text-anchor="middle">Z</text>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="256.5" x2="1432" y2="256.5"/>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="263.5" x2="1432" y2="263.5"/>
-<path class="fg-box" d="M1346 306 h26 a20 20 0 0 1 0 40 h-26 z"/>
-<text class="fg-text" x="1367" y="333.7" font-size="22" text-anchor="middle">Z</text>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="322.5" x2="1432" y2="322.5"/>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="329.5" x2="1432" y2="329.5"/>
-<path class="fg-box" d="M1346 372 h26 a20 20 0 0 1 0 40 h-26 z"/>
-<text class="fg-text" x="1367" y="399.7" font-size="22" text-anchor="middle">Z</text>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="388.5" x2="1432" y2="388.5"/>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="395.5" x2="1432" y2="395.5"/>
-<path class="fg-box" d="M1346 438 h26 a20 20 0 0 1 0 40 h-26 z"/>
-<text class="fg-text" x="1367" y="465.7" font-size="22" text-anchor="middle">Z</text>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="454.5" x2="1432" y2="454.5"/>
-<line class="fg-wire fg-wire-thin" x1="1392" y1="461.5" x2="1432" y2="461.5"/>
-<use class="fg-bolt" href="#bolt" transform="translate(852 56) rotate(-22) translate(-20 -22)"/>
-<use class="fg-bolt" href="#bolt" transform="translate(428 312) rotate(-22) translate(-20 -22)"/>
-<use class="fg-bolt" href="#bolt" transform="translate(1112 312) rotate(-22) translate(-20 -22)"/>
-<use class="fg-bolt" href="#bolt" transform="translate(64 380) rotate(-22) translate(-20 -22)"/>
-<use class="fg-bolt" href="#bolt" transform="translate(590 444) rotate(-22) translate(-20 -22)"/>
+      <ul class="research-list">
+        <li>
+<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="A two-qubit circuit compiled into a fault-tolerant circuit: each qubit becomes a block of seven, each gate a logical gate followed by error correction; lightning marks show faults">
+<path d="M4 57H92M4 143H92"/>
+<path d="M48 57V143M43 143a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM43 143h10M48 138v10"/>
+<path class="box" d="M13 47h20v20h-20zM63 133h20v20h-20z"/>
+<path class="dot" d="M45.6 57a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z"/>
+<text x="23" y="61.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="73" y="147.5" text-anchor="middle"><tspan class="i">T</tspan></text>
+<path d="M101 100H121M116.5 96.5L122 100L116.5 103.5"/>
+<path class="lo" d="M131 31.8H312M131 40.2H312M131 48.6H312M131 57H312M131 65.4H312M131 73.8H312M131 82.2H312M131 117.8H312M131 126.2H312M131 134.6H312M131 143H312M131 151.4H312M131 159.8H312M131 168.2H312"/>
+<path d="M193 31.8V117.8M190.4 117.8a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM190.4 117.8h5.2M193 115.2v5.2M198 40.2V126.2M195.4 126.2a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM195.4 126.2h5.2M198 123.6v5.2M203 48.6V134.6M200.4 134.6a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM200.4 134.6h5.2M203 132v5.2M208 57V143M205.4 143a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM205.4 143h5.2M208 140.4v5.2M213 65.4V151.4M210.4 151.4a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM210.4 151.4h5.2M213 148.8v5.2M218 73.8V159.8M215.4 159.8a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM215.4 159.8h5.2M218 157.2v5.2M223 82.2V168.2M220.4 168.2a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM220.4 168.2h5.2M223 165.6v5.2"/>
+<path class="dot" d="M191.4 31.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM196.4 40.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM201.4 48.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM206.4 57a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM211.4 65.4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM216.4 73.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM221.4 82.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z"/>
+<path class="box" d="M137 25h19v64h-19zM258 111h19v64h-19zM163 25h19v64h-19zM163 111h19v64h-19zM232 25h19v64h-19zM232 111h19v64h-19zM284 25h19v64h-19zM284 111h19v64h-19z"/>
+<text x="146.5" y="61.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<path d="M143 52h9"/>
+<text x="267.5" y="147.5" text-anchor="middle"><tspan class="i">T</tspan></text>
+<path d="M263.5 138h9"/>
+<text class="s" x="172.5" y="61" text-anchor="middle">EC</text>
+<text class="s" x="172.5" y="147" text-anchor="middle">EC</text>
+<text class="s" x="241.5" y="61" text-anchor="middle">EC</text>
+<text class="s" x="241.5" y="147" text-anchor="middle">EC</text>
+<text class="s" x="293.5" y="61" text-anchor="middle">EC</text>
+<text class="s" x="293.5" y="147" text-anchor="middle">EC</text>
+<path class="bolt" d="M149.1 69.5L142.1 78L145.9 78L143.7 84.5L150.9 75.1L147.1 75.1zM149.1 118.7L142.1 127.2L145.9 127.2L143.7 133.7L150.9 124.3L147.1 124.3zM202.6 152.3L195.6 160.8L199.4 160.8L197.2 167.3L204.4 157.9L200.6 157.9zM270.1 32.7L263.1 41.2L266.9 41.2L264.7 47.7L271.9 38.3L268.1 38.3zM296.1 156.5L289.1 165L292.9 165L290.7 171.5L297.9 162.1L294.1 162.1z"/>
 </svg>
-            </figure>
-          </div>
-        </article>
-
-        <article class="research-card research-card--figure-left">
-          <div class="research-card-body">
-            <div class="research-text">
-              <div class="research-card-head">
-                <h3 class="research-title">Quantum error-correcting codes</h3>
-                <div class="research-title-ja">量子誤り訂正符号</div>
-              </div>
-              <p class="research-desc-ja">
-                高性能な量子誤り訂正符号を設計・解析・復号手法を研究しています。
-              </p>
-              <p class="research-desc-en">
-                Designing and analysing high-performance quantum error-correcting codes.
-              </p>
-            </div>
-            <figure class="research-figure">
-<svg class="fig fig-hgp" viewBox="0 0 860 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig2-title" preserveAspectRatio="xMidYMid meet">
-<title id="fig2-title">Hypergraph-product construction of a quantum LDPC code</title>
-<rect class="fg-region-q" x="159" y="134" width="372" height="372" rx="12"/>
-<rect class="fg-region-z" x="576" y="134" width="222" height="372" rx="12"/>
-<rect class="fg-region-x" x="159" y="554" width="372" height="222" rx="12"/>
-<rect class="fg-region-q" x="576" y="554" width="222" height="222" rx="12"/>
-<path class="fg-edge fg-edge-strong" d="M195 62 Q403.5 2.5 612 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 170 Q32.2 380 92 590"/>
-<path class="fg-edge fg-edge-strong" d="M195 62 Q478.5 -11 762 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 170 Q18.7 455 92 740"/>
-<path class="fg-edge fg-edge-strong" d="M270 62 Q441 9.2 612 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 245 Q39 417.5 92 590"/>
-<path class="fg-edge fg-edge-strong" d="M270 62 Q478.5 2.5 687 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 245 Q32.2 455 92 665"/>
-<path class="fg-edge fg-edge-strong" d="M345 62 Q516 9.2 687 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 320 Q39 492.5 92 665"/>
-<path class="fg-edge fg-edge-strong" d="M345 62 Q553.5 2.5 762 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 320 Q32.2 530 92 740"/>
-<path class="fg-edge fg-edge-strong" d="M420 62 Q516 22.7 612 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 395 Q52.5 492.5 92 590"/>
-<path class="fg-edge fg-edge-strong" d="M420 62 Q591 9.2 762 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 395 Q39 567.5 92 740"/>
-<path class="fg-edge fg-edge-strong" d="M495 62 Q591 22.7 687 62"/>
-<path class="fg-edge fg-edge-strong" d="M92 470 Q52.5 567.5 92 665"/>
-<path class="fg-edge" d="M195 170 Q403.5 110.5 612 170"/>
-<path class="fg-edge" d="M195 170 Q478.5 97 762 170"/>
-<path class="fg-edge" d="M270 170 Q441 117.2 612 170"/>
-<path class="fg-edge" d="M270 170 Q478.5 110.5 687 170"/>
-<path class="fg-edge" d="M345 170 Q516 117.2 687 170"/>
-<path class="fg-edge" d="M345 170 Q553.5 110.5 762 170"/>
-<path class="fg-edge" d="M420 170 Q516 130.7 612 170"/>
-<path class="fg-edge" d="M420 170 Q591 117.2 762 170"/>
-<path class="fg-edge" d="M495 170 Q591 130.7 687 170"/>
-<path class="fg-edge" d="M195 245 Q403.5 185.5 612 245"/>
-<path class="fg-edge" d="M195 245 Q478.5 172 762 245"/>
-<path class="fg-edge" d="M270 245 Q441 192.2 612 245"/>
-<path class="fg-edge" d="M270 245 Q478.5 185.5 687 245"/>
-<path class="fg-edge" d="M345 245 Q516 192.2 687 245"/>
-<path class="fg-edge" d="M345 245 Q553.5 185.5 762 245"/>
-<path class="fg-edge" d="M420 245 Q516 205.7 612 245"/>
-<path class="fg-edge" d="M420 245 Q591 192.2 762 245"/>
-<path class="fg-edge" d="M495 245 Q591 205.7 687 245"/>
-<path class="fg-edge" d="M195 320 Q403.5 260.5 612 320"/>
-<path class="fg-edge" d="M195 320 Q478.5 247 762 320"/>
-<path class="fg-edge" d="M270 320 Q441 267.2 612 320"/>
-<path class="fg-edge" d="M270 320 Q478.5 260.5 687 320"/>
-<path class="fg-edge" d="M345 320 Q516 267.2 687 320"/>
-<path class="fg-edge" d="M345 320 Q553.5 260.5 762 320"/>
-<path class="fg-edge" d="M420 320 Q516 280.7 612 320"/>
-<path class="fg-edge" d="M420 320 Q591 267.2 762 320"/>
-<path class="fg-edge" d="M495 320 Q591 280.7 687 320"/>
-<path class="fg-edge" d="M195 395 Q403.5 335.5 612 395"/>
-<path class="fg-edge" d="M195 395 Q478.5 322 762 395"/>
-<path class="fg-edge" d="M270 395 Q441 342.2 612 395"/>
-<path class="fg-edge" d="M270 395 Q478.5 335.5 687 395"/>
-<path class="fg-edge" d="M345 395 Q516 342.2 687 395"/>
-<path class="fg-edge" d="M345 395 Q553.5 335.5 762 395"/>
-<path class="fg-edge" d="M420 395 Q516 355.7 612 395"/>
-<path class="fg-edge" d="M420 395 Q591 342.2 762 395"/>
-<path class="fg-edge" d="M495 395 Q591 355.7 687 395"/>
-<path class="fg-edge" d="M195 470 Q403.5 410.5 612 470"/>
-<path class="fg-edge" d="M195 470 Q478.5 397 762 470"/>
-<path class="fg-edge" d="M270 470 Q441 417.2 612 470"/>
-<path class="fg-edge" d="M270 470 Q478.5 410.5 687 470"/>
-<path class="fg-edge" d="M345 470 Q516 417.2 687 470"/>
-<path class="fg-edge" d="M345 470 Q553.5 410.5 762 470"/>
-<path class="fg-edge" d="M420 470 Q516 430.7 612 470"/>
-<path class="fg-edge" d="M420 470 Q591 417.2 762 470"/>
-<path class="fg-edge" d="M495 470 Q591 430.7 687 470"/>
-<path class="fg-edge" d="M195 590 Q403.5 530.5 612 590"/>
-<path class="fg-edge" d="M195 590 Q478.5 517 762 590"/>
-<path class="fg-edge" d="M270 590 Q441 537.2 612 590"/>
-<path class="fg-edge" d="M270 590 Q478.5 530.5 687 590"/>
-<path class="fg-edge" d="M345 590 Q516 537.2 687 590"/>
-<path class="fg-edge" d="M345 590 Q553.5 530.5 762 590"/>
-<path class="fg-edge" d="M420 590 Q516 550.7 612 590"/>
-<path class="fg-edge" d="M420 590 Q591 537.2 762 590"/>
-<path class="fg-edge" d="M495 590 Q591 550.7 687 590"/>
-<path class="fg-edge" d="M195 665 Q403.5 605.5 612 665"/>
-<path class="fg-edge" d="M195 665 Q478.5 592 762 665"/>
-<path class="fg-edge" d="M270 665 Q441 612.2 612 665"/>
-<path class="fg-edge" d="M270 665 Q478.5 605.5 687 665"/>
-<path class="fg-edge" d="M345 665 Q516 612.2 687 665"/>
-<path class="fg-edge" d="M345 665 Q553.5 605.5 762 665"/>
-<path class="fg-edge" d="M420 665 Q516 625.7 612 665"/>
-<path class="fg-edge" d="M420 665 Q591 612.2 762 665"/>
-<path class="fg-edge" d="M495 665 Q591 625.7 687 665"/>
-<path class="fg-edge" d="M195 740 Q403.5 680.5 612 740"/>
-<path class="fg-edge" d="M195 740 Q478.5 667 762 740"/>
-<path class="fg-edge" d="M270 740 Q441 687.2 612 740"/>
-<path class="fg-edge" d="M270 740 Q478.5 680.5 687 740"/>
-<path class="fg-edge" d="M345 740 Q516 687.2 687 740"/>
-<path class="fg-edge" d="M345 740 Q553.5 680.5 762 740"/>
-<path class="fg-edge" d="M420 740 Q516 700.7 612 740"/>
-<path class="fg-edge" d="M420 740 Q591 687.2 762 740"/>
-<path class="fg-edge" d="M495 740 Q591 700.7 687 740"/>
-<path class="fg-edge" d="M195 170 Q135.2 380 195 590"/>
-<path class="fg-edge" d="M195 170 Q121.7 455 195 740"/>
-<path class="fg-edge" d="M195 245 Q141.9 417.5 195 590"/>
-<path class="fg-edge" d="M195 245 Q135.2 455 195 665"/>
-<path class="fg-edge" d="M195 320 Q141.9 492.5 195 665"/>
-<path class="fg-edge" d="M195 320 Q135.2 530 195 740"/>
-<path class="fg-edge" d="M195 395 Q155.4 492.5 195 590"/>
-<path class="fg-edge" d="M195 395 Q141.9 567.5 195 740"/>
-<path class="fg-edge" d="M195 470 Q155.4 567.5 195 665"/>
-<path class="fg-edge" d="M270 170 Q210.2 380 270 590"/>
-<path class="fg-edge" d="M270 170 Q196.7 455 270 740"/>
-<path class="fg-edge" d="M270 245 Q216.9 417.5 270 590"/>
-<path class="fg-edge" d="M270 245 Q210.2 455 270 665"/>
-<path class="fg-edge" d="M270 320 Q216.9 492.5 270 665"/>
-<path class="fg-edge" d="M270 320 Q210.2 530 270 740"/>
-<path class="fg-edge" d="M270 395 Q230.4 492.5 270 590"/>
-<path class="fg-edge" d="M270 395 Q216.9 567.5 270 740"/>
-<path class="fg-edge" d="M270 470 Q230.4 567.5 270 665"/>
-<path class="fg-edge" d="M345 170 Q285.2 380 345 590"/>
-<path class="fg-edge" d="M345 170 Q271.7 455 345 740"/>
-<path class="fg-edge" d="M345 245 Q291.9 417.5 345 590"/>
-<path class="fg-edge" d="M345 245 Q285.2 455 345 665"/>
-<path class="fg-edge" d="M345 320 Q291.9 492.5 345 665"/>
-<path class="fg-edge" d="M345 320 Q285.2 530 345 740"/>
-<path class="fg-edge" d="M345 395 Q305.4 492.5 345 590"/>
-<path class="fg-edge" d="M345 395 Q291.9 567.5 345 740"/>
-<path class="fg-edge" d="M345 470 Q305.4 567.5 345 665"/>
-<path class="fg-edge" d="M420 170 Q360.2 380 420 590"/>
-<path class="fg-edge" d="M420 170 Q346.7 455 420 740"/>
-<path class="fg-edge" d="M420 245 Q366.9 417.5 420 590"/>
-<path class="fg-edge" d="M420 245 Q360.2 455 420 665"/>
-<path class="fg-edge" d="M420 320 Q366.9 492.5 420 665"/>
-<path class="fg-edge" d="M420 320 Q360.2 530 420 740"/>
-<path class="fg-edge" d="M420 395 Q380.4 492.5 420 590"/>
-<path class="fg-edge" d="M420 395 Q366.9 567.5 420 740"/>
-<path class="fg-edge" d="M420 470 Q380.4 567.5 420 665"/>
-<path class="fg-edge" d="M495 170 Q435.2 380 495 590"/>
-<path class="fg-edge" d="M495 170 Q421.7 455 495 740"/>
-<path class="fg-edge" d="M495 245 Q441.9 417.5 495 590"/>
-<path class="fg-edge" d="M495 245 Q435.2 455 495 665"/>
-<path class="fg-edge" d="M495 320 Q441.9 492.5 495 665"/>
-<path class="fg-edge" d="M495 320 Q435.2 530 495 740"/>
-<path class="fg-edge" d="M495 395 Q455.4 492.5 495 590"/>
-<path class="fg-edge" d="M495 395 Q441.9 567.5 495 740"/>
-<path class="fg-edge" d="M495 470 Q455.4 567.5 495 665"/>
-<path class="fg-edge" d="M612 170 Q552.2 380 612 590"/>
-<path class="fg-edge" d="M612 170 Q538.7 455 612 740"/>
-<path class="fg-edge" d="M612 245 Q559 417.5 612 590"/>
-<path class="fg-edge" d="M612 245 Q552.2 455 612 665"/>
-<path class="fg-edge" d="M612 320 Q559 492.5 612 665"/>
-<path class="fg-edge" d="M612 320 Q552.2 530 612 740"/>
-<path class="fg-edge" d="M612 395 Q572.5 492.5 612 590"/>
-<path class="fg-edge" d="M612 395 Q559 567.5 612 740"/>
-<path class="fg-edge" d="M612 470 Q572.5 567.5 612 665"/>
-<path class="fg-edge" d="M687 170 Q627.2 380 687 590"/>
-<path class="fg-edge" d="M687 170 Q613.7 455 687 740"/>
-<path class="fg-edge" d="M687 245 Q634 417.5 687 590"/>
-<path class="fg-edge" d="M687 245 Q627.2 455 687 665"/>
-<path class="fg-edge" d="M687 320 Q634 492.5 687 665"/>
-<path class="fg-edge" d="M687 320 Q627.2 530 687 740"/>
-<path class="fg-edge" d="M687 395 Q647.5 492.5 687 590"/>
-<path class="fg-edge" d="M687 395 Q634 567.5 687 740"/>
-<path class="fg-edge" d="M687 470 Q647.5 567.5 687 665"/>
-<path class="fg-edge" d="M762 170 Q702.2 380 762 590"/>
-<path class="fg-edge" d="M762 170 Q688.7 455 762 740"/>
-<path class="fg-edge" d="M762 245 Q709 417.5 762 590"/>
-<path class="fg-edge" d="M762 245 Q702.2 455 762 665"/>
-<path class="fg-edge" d="M762 320 Q709 492.5 762 665"/>
-<path class="fg-edge" d="M762 320 Q702.2 530 762 740"/>
-<path class="fg-edge" d="M762 395 Q722.5 492.5 762 590"/>
-<path class="fg-edge" d="M762 395 Q709 567.5 762 740"/>
-<path class="fg-edge" d="M762 470 Q722.5 567.5 762 665"/>
-<circle class="fg-q" cx="195" cy="62" r="7.5"/>
-<circle class="fg-q" cx="270" cy="62" r="7.5"/>
-<circle class="fg-q" cx="345" cy="62" r="7.5"/>
-<circle class="fg-q" cx="420" cy="62" r="7.5"/>
-<circle class="fg-q" cx="495" cy="62" r="7.5"/>
-<rect class="fg-q" x="604.5" y="54.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="679.5" y="54.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="754.5" y="54.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="92" cy="170" r="7.5"/>
-<circle class="fg-q" cx="92" cy="245" r="7.5"/>
-<circle class="fg-q" cx="92" cy="320" r="7.5"/>
-<circle class="fg-q" cx="92" cy="395" r="7.5"/>
-<circle class="fg-q" cx="92" cy="470" r="7.5"/>
-<rect class="fg-x" x="84.5" y="582.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="84.5" y="657.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="84.5" y="732.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="195" cy="170" r="7.5"/>
-<circle class="fg-q" cx="270" cy="170" r="7.5"/>
-<circle class="fg-q" cx="345" cy="170" r="7.5"/>
-<circle class="fg-q" cx="420" cy="170" r="7.5"/>
-<circle class="fg-q" cx="495" cy="170" r="7.5"/>
-<rect class="fg-q" x="604.5" y="162.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="679.5" y="162.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="754.5" y="162.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="195" cy="245" r="7.5"/>
-<circle class="fg-q" cx="270" cy="245" r="7.5"/>
-<circle class="fg-q" cx="345" cy="245" r="7.5"/>
-<circle class="fg-q" cx="420" cy="245" r="7.5"/>
-<circle class="fg-q" cx="495" cy="245" r="7.5"/>
-<rect class="fg-q" x="604.5" y="237.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="679.5" y="237.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="754.5" y="237.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="195" cy="320" r="7.5"/>
-<circle class="fg-q" cx="270" cy="320" r="7.5"/>
-<circle class="fg-q" cx="345" cy="320" r="7.5"/>
-<circle class="fg-q" cx="420" cy="320" r="7.5"/>
-<circle class="fg-q" cx="495" cy="320" r="7.5"/>
-<rect class="fg-q" x="604.5" y="312.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="679.5" y="312.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="754.5" y="312.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="195" cy="395" r="7.5"/>
-<circle class="fg-q" cx="270" cy="395" r="7.5"/>
-<circle class="fg-q" cx="345" cy="395" r="7.5"/>
-<circle class="fg-q" cx="420" cy="395" r="7.5"/>
-<circle class="fg-q" cx="495" cy="395" r="7.5"/>
-<rect class="fg-q" x="604.5" y="387.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="679.5" y="387.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="754.5" y="387.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="195" cy="470" r="7.5"/>
-<circle class="fg-q" cx="270" cy="470" r="7.5"/>
-<circle class="fg-q" cx="345" cy="470" r="7.5"/>
-<circle class="fg-q" cx="420" cy="470" r="7.5"/>
-<circle class="fg-q" cx="495" cy="470" r="7.5"/>
-<rect class="fg-q" x="604.5" y="462.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="679.5" y="462.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-q" x="754.5" y="462.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="187.5" y="582.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="262.5" y="582.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="337.5" y="582.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="412.5" y="582.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="487.5" y="582.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="612" cy="590" r="7.5"/>
-<circle class="fg-q" cx="687" cy="590" r="7.5"/>
-<circle class="fg-q" cx="762" cy="590" r="7.5"/>
-<rect class="fg-x" x="187.5" y="657.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="262.5" y="657.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="337.5" y="657.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="412.5" y="657.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="487.5" y="657.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="612" cy="665" r="7.5"/>
-<circle class="fg-q" cx="687" cy="665" r="7.5"/>
-<circle class="fg-q" cx="762" cy="665" r="7.5"/>
-<rect class="fg-x" x="187.5" y="732.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="262.5" y="732.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="337.5" y="732.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="412.5" y="732.5" width="15" height="15" rx="3.5"/>
-<rect class="fg-x" x="487.5" y="732.5" width="15" height="15" rx="3.5"/>
-<circle class="fg-q" cx="612" cy="740" r="7.5"/>
-<circle class="fg-q" cx="687" cy="740" r="7.5"/>
-<circle class="fg-q" cx="762" cy="740" r="7.5"/>
+          <h3 class="research-title"><span class="research-title-en">Fault-tolerant quantum computation</span><span class="research-title-ja">誤り耐性量子計算</span></h3>
+          <ul class="research-links">
+            <li><a href="https://doi.org/10.1038/s41567-025-03102-5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41567-025-03102-5</a></li>
+            <li><a href="https://doi.org/10.1038/s41534-025-01035-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41534-025-01035-8</a></li>
+            <li><a href="https://doi.org/10.1103/PRXQuantum.6.010101" target="_blank" rel="noopener noreferrer">https://doi.org/10.1103/PRXQuantum.6.010101</a></li>
+          </ul>
+        </li>
+        <li>
+<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="A square patch of the surface code of distance five with a chain of errors and the two checks it triggers; on the right, the Z-type and X-type checks">
+<path class="lo" d="M20 32.5L22.5 30M20 37.5L27.5 30M20 42.5L32.5 30M20 47.5L37.5 30M20 52.5L42.5 30M20 57.5L47.5 30M20 62.5L52.5 30M22.5 65L55 32.5M27.5 65L55 37.5M32.5 65L55 42.5M37.5 65L55 47.5M42.5 65L55 52.5M47.5 65L55 57.5M52.5 65L55 62.5M90 32.5L92.5 30M90 37.5L97.5 30M90 42.5L102.5 30M90 47.5L107.5 30M90 52.5L112.5 30M90 57.5L117.5 30M90 62.5L122.5 30M92.5 65L125 32.5M97.5 65L125 37.5M102.5 65L125 42.5M107.5 65L125 47.5M112.5 65L125 52.5M117.5 65L125 57.5M122.5 65L125 62.5M160 32.5L162.3 30.2M160 37.5L166.3 31.2M160 42.5L169.6 32.9M160 47.5L172.3 35.2M160 52.5L174.6 37.9M160 57.5L176.3 41.2M160 62.5L177.3 45.2M162.8 64.7L177.2 50.3M2.8 79.7L17.2 65.3M2.7 84.8L20 67.5M3.7 88.8L20 72.5M5.4 92.1L20 77.5M7.7 94.8L20 82.5M10.4 97.1L20 87.5M13.7 98.8L20 92.5M17.7 99.8L20 97.5M55 67.5L57.5 65M55 72.5L62.5 65M55 77.5L67.5 65M55 82.5L72.5 65M55 87.5L77.5 65M55 92.5L82.5 65M55 97.5L87.5 65M57.5 100L90 67.5M62.5 100L90 72.5M67.5 100L90 77.5M72.5 100L90 82.5M77.5 100L90 87.5M82.5 100L90 92.5M87.5 100L90 97.5M125 67.5L127.5 65M125 72.5L132.5 65M125 77.5L137.5 65M125 82.5L142.5 65M125 87.5L147.5 65M125 92.5L152.5 65M125 97.5L157.5 65M127.5 100L160 67.5M132.5 100L160 72.5M137.5 100L160 77.5M142.5 100L160 82.5M147.5 100L160 87.5M152.5 100L160 92.5M157.5 100L160 97.5M20 102.5L22.5 100M20 107.5L27.5 100M20 112.5L32.5 100M20 117.5L37.5 100M20 122.5L42.5 100M20 127.5L47.5 100M20 132.5L52.5 100M22.5 135L55 102.5M27.5 135L55 107.5M32.5 135L55 112.5M37.5 135L55 117.5M42.5 135L55 122.5M47.5 135L55 127.5M52.5 135L55 132.5M90 102.5L92.5 100M90 107.5L97.5 100M90 112.5L102.5 100M90 117.5L107.5 100M90 122.5L112.5 100M90 127.5L117.5 100M90 132.5L122.5 100M92.5 135L125 102.5M97.5 135L125 107.5M102.5 135L125 112.5M107.5 135L125 117.5M112.5 135L125 122.5M117.5 135L125 127.5M122.5 135L125 132.5M160 102.5L162.3 100.2M160 107.5L166.3 101.2M160 112.5L169.6 102.9M160 117.5L172.3 105.2M160 122.5L174.6 107.9M160 127.5L176.3 111.2M160 132.5L177.3 115.2M162.8 134.7L177.2 120.3M2.8 149.7L17.2 135.3M2.7 154.8L20 137.5M3.7 158.8L20 142.5M5.4 162.1L20 147.5M7.7 164.8L20 152.5M10.4 167.1L20 157.5M13.7 168.8L20 162.5M17.7 169.8L20 167.5M55 137.5L57.5 135M55 142.5L62.5 135M55 147.5L67.5 135M55 152.5L72.5 135M55 157.5L77.5 135M55 162.5L82.5 135M55 167.5L87.5 135M57.5 170L90 137.5M62.5 170L90 142.5M67.5 170L90 147.5M72.5 170L90 152.5M77.5 170L90 157.5M82.5 170L90 162.5M87.5 170L90 167.5M125 137.5L127.5 135M125 142.5L132.5 135M125 147.5L137.5 135M125 152.5L142.5 135M125 157.5L147.5 135M125 162.5L152.5 135M125 167.5L157.5 135M127.5 170L160 137.5M132.5 170L160 142.5M137.5 170L160 147.5M142.5 170L160 152.5M147.5 170L160 157.5M152.5 170L160 162.5M157.5 170L160 167.5"/>
+<path d="M20 30h140M20 30v140M20 65h140M55 30v140M20 100h140M90 30v140M20 135h140M125 30v140M20 170h140M160 30v140M20 30a17.5 17.5 0 0 1 35 0M90 30a17.5 17.5 0 0 1 35 0M160 30a17.5 17.5 0 0 1 0 35M20 65a17.5 17.5 0 0 0 0 35M160 100a17.5 17.5 0 0 1 0 35M20 135a17.5 17.5 0 0 0 0 35M55 170a17.5 17.5 0 0 0 35 0M125 170a17.5 17.5 0 0 0 35 0"/>
+<path class="dot" d="M17.7 30a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM52.7 30a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM87.7 30a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM122.7 30a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM157.7 30a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM17.7 65a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM52.7 65a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM87.7 65a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM122.7 65a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM157.7 65a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM17.7 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM52.7 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM87.7 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM122.7 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM157.7 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM17.7 135a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM52.7 135a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM87.7 135a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM122.7 135a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM157.7 135a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM17.7 170a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM52.7 170a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM87.7 170a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM122.7 170a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM157.7 170a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0z"/>
+<path class="hi" d="M72.5 152.5L107.5 117.5L142.5 82.5L107.5 47.5"/>
+<path class="dot" d="M85.4 135a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM120.4 100a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM120.4 65a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0z"/>
+<path class="hi hole" d="M66.9 152.5a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0zM101.9 47.5a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0z"/>
+<path class="lo" d="M239 37.5L241.4 35.1M239 42.5L246.4 35.1M239 47.5L251.5 35M239 52.5L256.4 35.1M239 57.5L261.4 35.1M239 62.5L266.5 35M239 67.5L271.4 35.1M239 72.5L276.4 35.1M239.6 76.9L281 35.5M244.5 77L281 40.5M249.6 76.9L281 45.5M254.6 76.9L281 50.5M259.5 77L281 55.5M264.6 76.9L281 60.5M269.6 76.9L281 65.5M274.5 77L281 70.5M279.6 76.9L281 75.5"/>
+<path d="M239 35h42v42h-42z"/>
+<path class="dot" d="M236.4 35a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM278.4 35a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM236.4 77a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM278.4 77a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z"/>
+<text x="230" y="34" text-anchor="middle"><tspan class="i">Z</tspan></text>
+<text x="290" y="34" text-anchor="middle"><tspan class="i">Z</tspan></text>
+<text x="230" y="86" text-anchor="middle"><tspan class="i">Z</tspan></text>
+<text x="290" y="86" text-anchor="middle"><tspan class="i">Z</tspan></text>
+<path d="M239 123h42v42h-42z"/>
+<path class="dot" d="M236.4 123a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM278.4 123a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM236.4 165a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM278.4 165a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z"/>
+<text x="230" y="122" text-anchor="middle"><tspan class="i">X</tspan></text>
+<text x="290" y="122" text-anchor="middle"><tspan class="i">X</tspan></text>
+<text x="230" y="174" text-anchor="middle"><tspan class="i">X</tspan></text>
+<text x="290" y="174" text-anchor="middle"><tspan class="i">X</tspan></text>
 </svg>
-            </figure>
-          </div>
-        </article>
-
-        <article class="research-card">
-          <div class="research-card-body">
-            <div class="research-text">
-              <div class="research-card-head">
-                <h3 class="research-title">Quantum randomness</h3>
-                <div class="research-title-ja">量子ランダムネス</div>
-              </div>
-              <p class="research-desc-ja">
-                ランダム量子回路やユニタリデザインといった「量子的なランダムネス」の性質と、その量子情報処理への応用を研究しています。
-              </p>
-              <p class="research-desc-en">
-                Exploring the structure of quantum randomness and its applications.
-              </p>
-            </div>
-            <figure class="research-figure">
-<svg class="fig fig-random" viewBox="0 0 860 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig3-title" preserveAspectRatio="xMidYMid meet">
-<title id="fig3-title">Brickwork random quantum circuit</title>
-<line class="fg-wire" x1="60" y1="70" x2="762" y2="70"/>
-<text class="fg-text fg-wire-label" x="46" y="76" font-size="17" text-anchor="end">1</text>
-<line class="fg-wire" x1="60" y1="130" x2="762" y2="130"/>
-<text class="fg-text fg-wire-label" x="46" y="136" font-size="17" text-anchor="end">2</text>
-<line class="fg-wire" x1="60" y1="190" x2="762" y2="190"/>
-<text class="fg-text fg-wire-label" x="46" y="196" font-size="17" text-anchor="end">3</text>
-<line class="fg-wire" x1="60" y1="250" x2="762" y2="250"/>
-<text class="fg-text fg-wire-label" x="46" y="256" font-size="17" text-anchor="end">4</text>
-<line class="fg-wire" x1="60" y1="310" x2="762" y2="310"/>
-<text class="fg-text fg-wire-label" x="46" y="316" font-size="17" text-anchor="end">5</text>
-<line class="fg-wire" x1="60" y1="370" x2="762" y2="370"/>
-<text class="fg-text fg-wire-label" x="46" y="376" font-size="17" text-anchor="end">6</text>
-<line class="fg-wire" x1="60" y1="430" x2="762" y2="430"/>
-<text class="fg-text fg-wire-label" x="46" y="436" font-size="17" text-anchor="end">7</text>
-<line class="fg-wire" x1="60" y1="490" x2="762" y2="490"/>
-<text class="fg-text fg-wire-label" x="46" y="496" font-size="17" text-anchor="end">8</text>
-<rect class="fg-box" x="117" y="48" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="117" y="48" width="66" height="104" rx="7" fill-opacity="0.1"/>
-<text class="fg-text fg-italic" x="142" y="109" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">1,2</tspan></text>
-<rect class="fg-box" x="117" y="168" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="117" y="168" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="142" y="229" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">3,4</tspan></text>
-<rect class="fg-box" x="117" y="288" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="117" y="288" width="66" height="104" rx="7" fill-opacity="0.2"/>
-<text class="fg-text fg-italic" x="142" y="349" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">5,6</tspan></text>
-<rect class="fg-box" x="117" y="408" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="117" y="408" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="142" y="469" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">7,8</tspan></text>
-<rect class="fg-box" x="207" y="108" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="207" y="108" width="66" height="104" rx="7" fill-opacity="0.1"/>
-<text class="fg-text fg-italic" x="232" y="169" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">2,3</tspan></text>
-<rect class="fg-box" x="207" y="228" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="207" y="228" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="232" y="289" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">4,5</tspan></text>
-<rect class="fg-box" x="207" y="348" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="207" y="348" width="66" height="104" rx="7" fill-opacity="0.2"/>
-<text class="fg-text fg-italic" x="232" y="409" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">6,7</tspan></text>
-<rect class="fg-box" x="297" y="48" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="297" y="48" width="66" height="104" rx="7" fill-opacity="0.1"/>
-<text class="fg-text fg-italic" x="322" y="109" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">1,2</tspan></text>
-<rect class="fg-box" x="297" y="168" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="297" y="168" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="322" y="229" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">3,4</tspan></text>
-<rect class="fg-box" x="297" y="288" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="297" y="288" width="66" height="104" rx="7" fill-opacity="0.1"/>
-<text class="fg-text fg-italic" x="322" y="349" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">5,6</tspan></text>
-<rect class="fg-box" x="297" y="408" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="297" y="408" width="66" height="104" rx="7" fill-opacity="0.4"/>
-<text class="fg-text fg-italic" x="322" y="469" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">7,8</tspan></text>
-<rect class="fg-box" x="387" y="108" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="387" y="108" width="66" height="104" rx="7" fill-opacity="0.2"/>
-<text class="fg-text fg-italic" x="412" y="169" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">2,3</tspan></text>
-<rect class="fg-box" x="387" y="228" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="387" y="228" width="66" height="104" rx="7" fill-opacity="0.1"/>
-<text class="fg-text fg-italic" x="412" y="289" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">4,5</tspan></text>
-<rect class="fg-box" x="387" y="348" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="387" y="348" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="412" y="409" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">6,7</tspan></text>
-<rect class="fg-box" x="477" y="48" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="477" y="48" width="66" height="104" rx="7" fill-opacity="0.2"/>
-<text class="fg-text fg-italic" x="502" y="109" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">1,2</tspan></text>
-<rect class="fg-box" x="477" y="168" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="477" y="168" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="502" y="229" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">3,4</tspan></text>
-<rect class="fg-box" x="477" y="288" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="477" y="288" width="66" height="104" rx="7" fill-opacity="0.1"/>
-<text class="fg-text fg-italic" x="502" y="349" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">5,6</tspan></text>
-<rect class="fg-box" x="477" y="408" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="477" y="408" width="66" height="104" rx="7" fill-opacity="0.4"/>
-<text class="fg-text fg-italic" x="502" y="469" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">7,8</tspan></text>
-<rect class="fg-box" x="567" y="108" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="567" y="108" width="66" height="104" rx="7" fill-opacity="0.2"/>
-<text class="fg-text fg-italic" x="592" y="169" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">2,3</tspan></text>
-<rect class="fg-box" x="567" y="228" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="567" y="228" width="66" height="104" rx="7" fill-opacity="0.2"/>
-<text class="fg-text fg-italic" x="592" y="289" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">4,5</tspan></text>
-<rect class="fg-box" x="567" y="348" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="567" y="348" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="592" y="409" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">6,7</tspan></text>
-<rect class="fg-box" x="657" y="48" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="657" y="48" width="66" height="104" rx="7" fill-opacity="0.1"/>
-<text class="fg-text fg-italic" x="682" y="109" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">1,2</tspan></text>
-<rect class="fg-box" x="657" y="168" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="657" y="168" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="682" y="229" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">3,4</tspan></text>
-<rect class="fg-box" x="657" y="288" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="657" y="288" width="66" height="104" rx="7" fill-opacity="0.2"/>
-<text class="fg-text fg-italic" x="682" y="349" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">5,6</tspan></text>
-<rect class="fg-box" x="657" y="408" width="66" height="104" rx="7"/>
-<rect class="fg-tint" x="657" y="408" width="66" height="104" rx="7" fill-opacity="0.3"/>
-<text class="fg-text fg-italic" x="682" y="469" font-size="26" text-anchor="middle">U<tspan class="fg-sub" dy="7" font-size="15">7,8</tspan></text>
-<path class="fg-box" d="M762 52 h22 a18 18 0 0 1 0 36 h-22 z"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="66.5" x2="828" y2="66.5"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="73.5" x2="828" y2="73.5"/>
-<path class="fg-box" d="M762 112 h22 a18 18 0 0 1 0 36 h-22 z"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="126.5" x2="828" y2="126.5"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="133.5" x2="828" y2="133.5"/>
-<path class="fg-box" d="M762 172 h22 a18 18 0 0 1 0 36 h-22 z"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="186.5" x2="828" y2="186.5"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="193.5" x2="828" y2="193.5"/>
-<path class="fg-box" d="M762 232 h22 a18 18 0 0 1 0 36 h-22 z"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="246.5" x2="828" y2="246.5"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="253.5" x2="828" y2="253.5"/>
-<path class="fg-box" d="M762 292 h22 a18 18 0 0 1 0 36 h-22 z"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="306.5" x2="828" y2="306.5"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="313.5" x2="828" y2="313.5"/>
-<path class="fg-box" d="M762 352 h22 a18 18 0 0 1 0 36 h-22 z"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="366.5" x2="828" y2="366.5"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="373.5" x2="828" y2="373.5"/>
-<path class="fg-box" d="M762 412 h22 a18 18 0 0 1 0 36 h-22 z"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="426.5" x2="828" y2="426.5"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="433.5" x2="828" y2="433.5"/>
-<path class="fg-box" d="M762 472 h22 a18 18 0 0 1 0 36 h-22 z"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="486.5" x2="828" y2="486.5"/>
-<line class="fg-wire fg-wire-thin" x1="802" y1="493.5" x2="828" y2="493.5"/>
+          <h3 class="research-title"><span class="research-title-en">Quantum error correction</span><span class="research-title-ja">量子誤り訂正</span></h3>
+          <ul class="research-links">
+            <li><a href="https://arxiv.org/abs/2609.20708" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2609.20708</a></li>
+            <li><a href="https://arxiv.org/abs/2510.08695" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2510.08695</a></li>
+            <li><a href="https://doi.org/10.1103/PhysRevResearch.6.023055" target="_blank" rel="noopener noreferrer">https://doi.org/10.1103/PhysRevResearch.6.023055</a></li>
+          </ul>
+        </li>
+        <li>
+<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="A five-qubit unitary U written as a circuit of H, S and CNOT gates">
+<path d="M4 28H86M112 28H316M4 64H86M112 64H316M4 100H86M112 100H316M4 136H86M112 136H316M4 172H86M112 172H316"/>
+<path class="box" d="M20 14h50v172h-50z"/>
+<text class="big" x="45" y="108" text-anchor="middle"><tspan class="i">U</tspan></text>
+<text class="eq" x="99" y="106" text-anchor="middle">=</text>
+<path d="M128 100V64M123.4 64a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM123.4 64h9.2M128 59.4v9.2M152.5 28V64M147.9 64a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM147.9 64h9.2M152.5 59.4v9.2M152.5 172V136M147.9 136a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM147.9 136h9.2M152.5 131.4v9.2M177 64V136M172.4 136a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM172.4 136h9.2M177 131.4v9.2M201.5 28V100M196.9 100a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM196.9 100h9.2M201.5 95.4v9.2M226 100V64M221.4 64a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM221.4 64h9.2M226 59.4v9.2M226 172V136M221.4 136a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM221.4 136h9.2M226 131.4v9.2M250.5 64V28M245.9 28a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM245.9 28h9.2M250.5 23.4v9.2M275 100V172M270.4 172a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM270.4 172h9.2M275 167.4v9.2M299.5 100V64M294.9 64a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM294.9 64h9.2M299.5 59.4v9.2M299.5 136V172M294.9 172a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM294.9 172h9.2M299.5 167.4v9.2"/>
+<path class="dot" d="M125.7 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM150.2 28a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM150.2 172a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM174.7 64a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM199.2 28a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM223.7 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM223.7 172a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM248.2 64a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM272.7 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM297.2 100a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0zM297.2 136a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0z"/>
+<path class="box" d="M119 19h18v18h-18zM119 163h18v18h-18zM143.5 91h18v18h-18zM168 19h18v18h-18zM168 163h18v18h-18zM192.5 127h18v18h-18zM192.5 163h18v18h-18zM217 19h18v18h-18zM241.5 91h18v18h-18zM241.5 127h18v18h-18zM266 19h18v18h-18zM266 55h18v18h-18zM290.5 19h18v18h-18z"/>
+<text x="128" y="32.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="128" y="176.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="152.5" y="104.5" text-anchor="middle"><tspan class="i">S</tspan></text>
+<text x="177" y="32.5" text-anchor="middle"><tspan class="i">S</tspan></text>
+<text x="177" y="176.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="201.5" y="140.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="201.5" y="176.5" text-anchor="middle"><tspan class="i">S</tspan></text>
+<text x="226" y="32.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="250.5" y="104.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="250.5" y="140.5" text-anchor="middle"><tspan class="i">S</tspan></text>
+<text x="275" y="32.5" text-anchor="middle"><tspan class="i">S</tspan></text>
+<text x="275" y="68.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="299.5" y="32.5" text-anchor="middle"><tspan class="i">H</tspan></text>
 </svg>
-            </figure>
-          </div>
-        </article>
-
-      </div>
+          <h3 class="research-title"><span class="research-title-en">Quantum circuit synthesis</span><span class="research-title-ja">回路合成</span></h3>
+          <ul class="research-links">
+            <li><a href="https://arxiv.org/abs/2612.11583" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2612.11583</a></li>
+          </ul>
+        </li>
+        <li>
+<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="Quantum phase estimation circuit">
+<path d="M26 26H264M26 64H264M26 102H264M26 168H290"/>
+<path d="M86 102V168M128 64V168M170 26V168"/>
+<path class="dot" d="M83.6 102a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM125.6 64a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM167.6 26a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z"/>
+<path class="box" d="M38 16h20v20h-20zM38 54h20v20h-20zM38 92h20v20h-20zM72 155h28v26h-28zM114 155h28v26h-28zM156 155h28v26h-28zM200 12h46v104h-46zM264 16h26v20h-26zM264 54h26v20h-26zM264 92h26v20h-26z"/>
+<path d="M269 31a8 8 0 0 1 16 0M277 31L283 20M269 69a8 8 0 0 1 16 0M277 69L283 58M269 107a8 8 0 0 1 16 0M277 107L283 96"/>
+<text x="48" y="30.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="20" y="30" text-anchor="end">|0⟩</text>
+<text x="48" y="68.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="20" y="68" text-anchor="end">|0⟩</text>
+<text x="48" y="106.5" text-anchor="middle"><tspan class="i">H</tspan></text>
+<text x="20" y="106" text-anchor="end">|0⟩</text>
+<text x="20" y="172" text-anchor="end">|<tspan class="i">ψ</tspan>⟩</text>
+<text x="86" y="172.5" text-anchor="middle"><tspan class="i">U</tspan></text>
+<text x="128" y="172.5" text-anchor="middle"><tspan class="i">U</tspan><tspan dy="-5" font-size="9">2</tspan></text>
+<text x="170" y="172.5" text-anchor="middle"><tspan class="i">U</tspan><tspan dy="-5" font-size="9">4</tspan></text>
+<text x="223" y="68.5" text-anchor="middle">QFT<tspan dy="-4" font-size="9">†</tspan></text>
+</svg>
+          <h3 class="research-title"><span class="research-title-en">Quantum algorithms</span><span class="research-title-ja">量子アルゴリズム</span></h3>
+          <ul class="research-links">
+            <li><a href="https://doi.org/10.1038/s41534-022-00592-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41534-022-00592-6</a></li>
+            <li><a href="https://doi.org/10.1103/PhysRevResearch.3.023244" target="_blank" rel="noopener noreferrer">https://doi.org/10.1103/PhysRevResearch.3.023244</a></li>
+          </ul>
+        </li>
+        <li>
+<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="Three parties A, B and C sharing an entangled state, drawn as wavy lines between them">
+<path class="wv" d="M141.9 58C135.5 56.2 134 57.8 136.5 64C139 70.2 137.5 71.9 131.1 70C124.7 68.2 123.2 69.8 125.7 76C128.1 82.2 126.7 83.8 120.2 82C113.8 80.2 112.4 81.8 114.8 88C117.3 94.2 115.8 95.8 109.4 94C103 92.2 101.5 93.8 104 100C106.5 106.2 105 107.8 98.6 106C92.2 104.2 90.7 105.8 93.2 112C95.6 118.2 94.2 119.8 87.8 118C81.3 116.2 79.9 117.8 82.3 124C84.8 130.2 83.3 131.8 76.9 130C70.5 128.1 69 129.8 71.5 136C74 142.2 72.5 143.8 66.1 142M75 162C77.8 168 79.9 168 82.7 162C85.5 156 87.6 156 90.5 162C93.3 168 95.4 168 98.2 162C101 156 103.1 156 105.9 162C108.7 168 110.8 168 113.6 162C116.5 156 118.5 156 121.4 162C124.2 168 126.3 168 129.1 162C131.9 156 134 156 136.8 162C139.6 168 141.7 168 144.5 162C147.4 156 149.5 156 152.3 162C155.1 168 157.2 168 160 162C162.8 156 164.9 156 167.7 162C170.5 168 172.6 168 175.5 162C178.3 156 180.4 156 183.2 162C186 168 188.1 168 190.9 162C193.7 156 195.8 156 198.6 162C201.5 168 203.5 168 206.4 162C209.2 156 211.3 156 214.1 162C216.9 168 219 168 221.8 162C224.6 156 226.7 156 229.5 162C232.4 168 234.5 168 237.3 162C240.1 156 242.2 156 245 162M253.9 142C256.4 135.8 254.9 134.1 248.5 136C242.1 137.8 240.6 136.2 243.1 130C245.5 123.8 244.1 122.1 237.7 124C231.2 125.8 229.8 124.2 232.2 118C234.7 111.8 233.2 110.2 226.8 112C220.4 113.8 218.9 112.2 221.4 106C223.9 99.8 222.4 98.2 216 100C209.6 101.8 208.1 100.2 210.6 94C213.1 87.8 211.6 86.2 205.2 88C198.8 89.8 197.3 88.2 199.8 82C202.2 75.8 200.8 74.2 194.3 76C187.9 77.9 186.5 76.2 188.9 70C191.4 63.8 189.9 62.2 183.5 64C177.1 65.9 175.6 64.2 178.1 58"/>
+<path d="M133 38a27 27 0 1 0 54 0a27 27 0 1 0 -54 0zM21 162a27 27 0 1 0 54 0a27 27 0 1 0 -54 0zM245 162a27 27 0 1 0 54 0a27 27 0 1 0 -54 0z"/>
+<text class="lb" x="160" y="45" text-anchor="middle"><tspan class="i">A</tspan></text>
+<text class="lb" x="48" y="169" text-anchor="middle"><tspan class="i">B</tspan></text>
+<text class="lb" x="272" y="169" text-anchor="middle"><tspan class="i">C</tspan></text>
+</svg>
+          <h3 class="research-title"><span class="research-title-en">Foundations of quantum information theory</span><span class="research-title-ja">量子情報基礎</span></h3>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -2023,7 +1305,7 @@
             <div class="cv-authors">Shinichi Sunami, Shiro Tamiya, Ryotaro Inoue, Hayata Yamasaki, Akihisa Goban</div>
             <div class="cv-meta">
               <div class="cv-venue"><a class="cv-cite" href="https://doi.org/10.1103/PRXQuantum.6.010101" target="_blank" rel="noopener noreferrer"><span class="cv-journal">PRX Quantum</span> <span class="cv-vol">6</span>, 010101 (2025)</a><span class="cv-sep">·</span><a class="cv-link" href="https://arxiv.org/abs/2407.11111" target="_blank" rel="noopener noreferrer">arXiv:2407.11111</a></div>
-              <div class="pub-tags"><span class="pub-tag">FTQC</span><span class="pub-tag">Neutral Atoms</span></div>
+              <div class="pub-tags"><span class="pub-tag">FTQC</span><span class="pub-tag">Neutral atoms</span></div>
             </div>
           </div>
         </li>
@@ -2034,7 +1316,7 @@
             <div class="cv-authors">Andrew S. Darmawan, Yoshifumi Nakata, Shiro Tamiya, Hayata Yamasaki</div>
             <div class="cv-meta">
               <div class="cv-venue"><a class="cv-cite" href="https://doi.org/10.1103/PhysRevResearch.6.023055" target="_blank" rel="noopener noreferrer"><span class="cv-journal">Physical Review Research</span> <span class="cv-vol">6</span>, 023055 (2024)</a><span class="cv-sep">·</span><a class="cv-link" href="https://arxiv.org/abs/2212.05071" target="_blank" rel="noopener noreferrer">arXiv:2212.05071</a></div>
-              <div class="pub-tags"><span class="pub-tag">QEC</span><span class="pub-tag">Randomness</span><span class="pub-tag">Tensor Network</span></div>
+              <div class="pub-tags"><span class="pub-tag">QEC</span><span class="pub-tag">Randomness</span><span class="pub-tag">Tensor network</span></div>
             </div>
           </div>
         </li>
@@ -2056,7 +1338,7 @@
             <div class="cv-authors">Shiro Tamiya, Sho Koh, Yuya O. Nakagawa</div>
             <div class="cv-meta">
               <div class="cv-venue"><a class="cv-cite" href="https://doi.org/10.1103/PhysRevResearch.3.023244" target="_blank" rel="noopener noreferrer"><span class="cv-journal">Physical Review Research</span> <span class="cv-vol">3</span>, 023244 (2021)</a><span class="cv-sep">·</span><a class="cv-link" href="https://arxiv.org/abs/2003.01706" target="_blank" rel="noopener noreferrer">arXiv:2003.01706</a></div>
-              <div class="pub-tags"><span class="pub-tag">VQE</span><span class="pub-tag">Quantum Chemistry</span></div>
+              <div class="pub-tags"><span class="pub-tag">VQE</span><span class="pub-tag">Quantum chemistry</span></div>
             </div>
           </div>
         </li>
@@ -2124,7 +1406,7 @@
           <span class="cv-num">[2]</span>
           <div class="cv-body">
             <div class="cv-title">量子 LDPC 符号と量子計算への応用</div>
-            <div class="cv-venue">エクスパンダーグラフの新しい構成手法の確立とその応用 3, 九州大学, 2024/09/09–11</div>
+            <div class="cv-venue">エクスパンダーグラフの新しい構成手法の確立とその応用 3, 九州大学, 2024年9月9日〜11日</div>
           </div>
         </li>
         <li class="cv-item">
@@ -2288,7 +1570,7 @@
           <span class="cv-num">[2]</span>
           <div class="cv-body">
             <div class="cv-title">低オーバーヘッド誤り耐性量子計算</div>
-            <div class="cv-venue">QIH・MS6・Q-LEAP サマースクール 2024, サンライズ九十九里</div>
+            <div class="cv-venue">QIH・MS6・Q-LEAP サマースクール 2024, サンライズ九十九里 (講師)</div>
           </div>
         </li>
         <li class="cv-item">
@@ -2349,7 +1631,7 @@
           <div class="cv-body">
             <div class="cv-title">確率的勾配方向ベイズ最適化に基づく変分量子アルゴリズムの測定回数の削減</div>
             <div class="cv-authors">田宮 志郎, 山崎 隼汰</div>
-            <div class="cv-venue">量子情報春の学校2021, オンライン開催, 2021年3月26日〜28日</div>
+            <div class="cv-venue">量子情報春の学校2021, オンライン開催, 2021年3月26日〜28日 (ポスター)</div>
           </div>
         </li>
         <li class="cv-item">
@@ -2508,29 +1790,30 @@
     <div class="section-header">
       <h2 class="section-title">Contact</h2>
     </div>
-    <div class="contact-row">
-      <div class="contact-col">
-        <h4>Email</h4>
-        <p><a href="mailto:shiro.tamiya01@gmail.com">shiro.tamiya01[at]gmail.com</a></p>
+    <dl class="lec-info contact-info">
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:shiro.tamiya01@gmail.com">shiro.tamiya01[at]gmail.com</a></dd>
       </div>
-      <div class="contact-col">
-        <h4>Affiliation</h4>
-        <p>
-          Assistant Professor<br>
-          Graduate School of Engineering,<br>
-          The University of Tokyo
-        </p>
+      <div>
+        <dt>Affiliation</dt>
+        <dd>Assistant Professor<br>Graduate School of Engineering, The University of Tokyo</dd>
       </div>
-      <div class="contact-col">
-        <h4>Office</h4>
-        <p>
-          Engineering Bldg. 9,<br>
-          2-11-16 Yayoi, Bunkyo-ku,<br>
-          Tokyo 113-0032, Japan<br>
-          <span style="color: var(--text-faint); font-size: 0.88em;">〒113-0032 東京都文京区弥生2-11-16<br>東京大学 工学部9号館</span>
-        </p>
+      <div>
+        <dt>Office</dt>
+        <dd>Engineering Bldg. 9, 2-11-16 Yayoi, Bunkyo-ku, Tokyo 113-0032, Japan<span class="lec-aside">〒113-0032 東京都文京区弥生2-11-16 東京大学 工学部9号館</span></dd>
       </div>
-    </div>
+      <div>
+        <dt>Links</dt>
+        <dd class="contact-links">
+          <a href="https://scholar.google.co.jp/citations?user=2JmONA8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="https://arxiv.org/search/?searchtype=author&amp;query=Tamiya%2C+S" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://orcid.org/0000-0001-7171-1713" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a href="https://www.linkedin.com/in/shiro-tamiya-3055011a4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/Shiro_Tamiya" target="_blank" rel="noopener noreferrer">X</a>
+        </dd>
+      </div>
+    </dl>
 
     <div class="contact-map">
       <iframe
@@ -2539,24 +1822,8 @@
         referrerpolicy="no-referrer-when-downgrade"
         title="The University of Tokyo, Engineering Building 9"
         allowfullscreen></iframe>
-      <div class="contact-map-foot">
-        <span>東京大学 工学部9号館/ The University of Tokyo, Engineering Bldg. 9</span>
-        <a href="https://www.google.com/maps/place/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6+%E5%B7%A5%E5%AD%A6%E9%83%A8%EF%BC%99%E5%8F%B7%E9%A4%A8/@35.71649551681116,139.75952532763407,17z/" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
-      </div>
     </div>
-
-    <div class="contact-row" style="margin-top: 32px;">
-      <div class="contact-col" style="grid-column: 1 / -1;">
-        <h4>Links</h4>
-        <p class="contact-links">
-          <a href="https://scholar.google.co.jp/citations?user=2JmONA8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <a href="https://arxiv.org/search/?searchtype=author&amp;query=Tamiya%2C+S" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://orcid.org/0000-0001-7171-1713" target="_blank" rel="noopener noreferrer">ORCID</a>
-          <a href="https://www.linkedin.com/in/shiro-tamiya-3055011a4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://x.com/Shiro_Tamiya" target="_blank" rel="noopener noreferrer">X</a>
-        </p>
-      </div>
-    </div>
+    <p class="contact-map-link"><a href="https://www.google.com/maps/place/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6+%E5%B7%A5%E5%AD%A6%E9%83%A8%EF%BC%99%E5%8F%B7%E9%A4%A8/@35.71649551681116,139.75952532763407,17z/" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
   </section>
 
   <footer class="footer">
