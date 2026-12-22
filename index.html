@@ -46,16 +46,17 @@
     ================================ */
     :root {
       color-scheme: light;
-      --bg:          #ffffff;
-      --bg-soft:     #fafaf9;
+      --bg:          #f6f7f9;
+      --bg-soft:     #eef0f3;
       --text:        #18181b;
-      --text-muted:  #6b7280;
-      --text-faint:  #9ca3af;
-      --border:      #e7e5e4;
-      --border-soft: #f1f0ee;
+      --text-muted:  #4c4e56;
+      --text-faint:  #696b75;
+      --border:      #cdd0d7;
+      --border-soft: #dfe1e6;
       --accent:      #1e3a8a;
       --link:        #1e3a8a;
       --shadow:      0 1px 2px rgba(15, 23, 42, 0.04);
+      --fig-lo:      0.6;
     }
 
     :root[data-theme="dark"] {
@@ -70,6 +71,7 @@
       --accent:      #93c5fd;
       --link:        #93c5fd;
       --shadow:      none;
+      --fig-lo:      0.4;
     }
 
     * { box-sizing: border-box; }
@@ -84,9 +86,12 @@
       line-height: 1.7;
       font-weight: 400;
       font-size: 16px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    /* thinner strokes suit light text on a dark ground, but wash out dark text on white */
+    :root[data-theme="dark"] body {
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a {
@@ -462,7 +467,7 @@
     /* line figures: one ink, the text colour of the theme */
     .fig { display: block; width: 100%; max-width: 360px; height: auto; }
     .fig path { fill: none; stroke: var(--text); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
-    .fig .lo { stroke-width: 0.7; opacity: 0.4; }
+    .fig .lo { stroke-width: 0.7; opacity: var(--fig-lo); }
     .fig .hi { stroke-width: 1.7; opacity: 1; }
     .fig .dot { fill: var(--text); stroke: none; opacity: 1; }
     .fig .hole { fill: var(--bg); }
@@ -2021,7 +2026,7 @@
         icon.className = 'fa-regular fa-moon';
       }
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1115' : '#ffffff');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f6f7f9');
       try { localStorage.setItem('theme', theme); } catch (e) {}
     }
 
