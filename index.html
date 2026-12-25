@@ -480,6 +480,54 @@
     .fig .bolt { fill: var(--text); stroke: var(--bg); stroke-width: 3; paint-order: stroke; opacity: 1; }
     .fig .wv { stroke-width: 1.4; opacity: 1; }
     .fig .lb { font-size: 20px; }
+    .fig .num { font-size: 17px; font-variant-numeric: lining-nums; }
+    /* The quantum computer. At rest it is a still picture: signals on the wiring, some
+       qubits lit, the factors shown. While it is hovered, or for one round after a tap
+       (class "run", set by the script below), signals go down the outer lines to the chip
+       and come back up the two middle ones, twice; the qubits flicker and the factors come up. */
+    .fig.qc { -webkit-tap-highlight-color: transparent; }
+    .fig .sig { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 60; opacity: 1; }
+    .fig .d0 { stroke-dashoffset: -23; }
+    .fig .u0 { stroke-dashoffset: -23; }
+    .fig .d1 { stroke-dashoffset: -23; }
+    .fig .u1 { stroke-dashoffset: -23; }
+    .fig .d2 { stroke-dashoffset: -22; }
+    .fig .u2 { stroke-dashoffset: -22; }
+    .fig .d3 { stroke-dashoffset: -21; }
+    .fig .u3 { stroke-dashoffset: -21; }
+    .fig .d4 { stroke-dashoffset: -12; }
+    .fig .u4 { stroke-dashoffset: -12; }
+    .fig .q1, .fig .q2 { opacity: 0.3; }
+    @media (prefers-reduced-motion: no-preference) {
+      .qc.run .d0 { animation: sig-d0 4.4s linear infinite; }
+      .qc.run .u0 { animation: sig-u0 4.4s linear infinite; }
+      .qc.run .d1 { animation: sig-d1 4.4s linear infinite; }
+      .qc.run .u1 { animation: sig-u1 4.4s linear infinite; }
+      .qc.run .d2 { animation: sig-d2 4.4s linear infinite; }
+      .qc.run .u2 { animation: sig-u2 4.4s linear infinite; }
+      .qc.run .d3 { animation: sig-d3 4.4s linear infinite; }
+      .qc.run .u3 { animation: sig-u3 4.4s linear infinite; }
+      .qc.run .d4 { animation: sig-d4 4.4s linear infinite; }
+      .qc.run .u4 { animation: sig-u4 4.4s linear infinite; }
+      .qc.run .q0 { animation: qubit-0 4.4s linear infinite; }
+      .qc.run .q1 { animation: qubit-1 4.4s linear infinite; }
+      .qc.run .q2 { animation: qubit-2 4.4s linear infinite; }
+      .qc.run .res { animation: result 4.4s ease-in-out infinite; }
+    }
+    @keyframes sig-d0 { 0% { stroke-dashoffset: -23; opacity: 1; } 2.05% { stroke-dashoffset: -32; opacity: 1; } 5.64% { stroke-dashoffset: -32; opacity: 1; } 5.68% { stroke-dashoffset: 6; opacity: 1; } 11.82% { stroke-dashoffset: -32; opacity: 1; } 37.45% { stroke-dashoffset: -32; opacity: 1; } 37.5% { stroke-dashoffset: 6; opacity: 1; } 43.64% { stroke-dashoffset: -32; opacity: 1; } 72.73% { stroke-dashoffset: -32; opacity: 1; } 72.77% { stroke-dashoffset: -23; opacity: 0; } 81.82% { stroke-dashoffset: -23; opacity: 1; } 100% { stroke-dashoffset: -23; opacity: 1; } }
+    @keyframes sig-u0 { 0% { stroke-dashoffset: -23; opacity: 1; } 2.05% { stroke-dashoffset: 6; opacity: 1; } 31.55% { stroke-dashoffset: 6; opacity: 1; } 31.59% { stroke-dashoffset: -32; opacity: 1; } 37.73% { stroke-dashoffset: 6; opacity: 1; } 63.36% { stroke-dashoffset: 6; opacity: 1; } 63.41% { stroke-dashoffset: -32; opacity: 1; } 69.55% { stroke-dashoffset: 6; opacity: 1; } 72.73% { stroke-dashoffset: 6; opacity: 1; } 72.77% { stroke-dashoffset: -23; opacity: 0; } 81.82% { stroke-dashoffset: -23; opacity: 1; } 100% { stroke-dashoffset: -23; opacity: 1; } }
+    @keyframes sig-d1 { 0% { stroke-dashoffset: -23; opacity: 1; } 2.05% { stroke-dashoffset: -32; opacity: 1; } 8.14% { stroke-dashoffset: -32; opacity: 1; } 8.18% { stroke-dashoffset: 6; opacity: 1; } 14.32% { stroke-dashoffset: -32; opacity: 1; } 39.95% { stroke-dashoffset: -32; opacity: 1; } 40% { stroke-dashoffset: 6; opacity: 1; } 46.14% { stroke-dashoffset: -32; opacity: 1; } 72.73% { stroke-dashoffset: -32; opacity: 1; } 72.77% { stroke-dashoffset: -23; opacity: 0; } 81.82% { stroke-dashoffset: -23; opacity: 1; } 100% { stroke-dashoffset: -23; opacity: 1; } }
+    @keyframes sig-u1 { 0% { stroke-dashoffset: -23; opacity: 1; } 2.05% { stroke-dashoffset: 6; opacity: 1; } 29.05% { stroke-dashoffset: 6; opacity: 1; } 29.09% { stroke-dashoffset: -32; opacity: 1; } 35.23% { stroke-dashoffset: 6; opacity: 1; } 60.86% { stroke-dashoffset: 6; opacity: 1; } 60.91% { stroke-dashoffset: -32; opacity: 1; } 67.05% { stroke-dashoffset: 6; opacity: 1; } 72.73% { stroke-dashoffset: 6; opacity: 1; } 72.77% { stroke-dashoffset: -23; opacity: 0; } 81.82% { stroke-dashoffset: -23; opacity: 1; } 100% { stroke-dashoffset: -23; opacity: 1; } }
+    @keyframes sig-d2 { 0% { stroke-dashoffset: -22; opacity: 1; } 2.05% { stroke-dashoffset: -32; opacity: 1; } 10.64% { stroke-dashoffset: -32; opacity: 1; } 10.68% { stroke-dashoffset: 6; opacity: 1; } 16.82% { stroke-dashoffset: -32; opacity: 1; } 42.45% { stroke-dashoffset: -32; opacity: 1; } 42.5% { stroke-dashoffset: 6; opacity: 1; } 48.64% { stroke-dashoffset: -32; opacity: 1; } 72.73% { stroke-dashoffset: -32; opacity: 1; } 72.77% { stroke-dashoffset: -22; opacity: 0; } 81.82% { stroke-dashoffset: -22; opacity: 1; } 100% { stroke-dashoffset: -22; opacity: 1; } }
+    @keyframes sig-u2 { 0% { stroke-dashoffset: -22; opacity: 1; } 2.05% { stroke-dashoffset: 6; opacity: 1; } 26.55% { stroke-dashoffset: 6; opacity: 1; } 26.59% { stroke-dashoffset: -32; opacity: 1; } 32.73% { stroke-dashoffset: 6; opacity: 1; } 58.36% { stroke-dashoffset: 6; opacity: 1; } 58.41% { stroke-dashoffset: -32; opacity: 1; } 64.55% { stroke-dashoffset: 6; opacity: 1; } 72.73% { stroke-dashoffset: 6; opacity: 1; } 72.77% { stroke-dashoffset: -22; opacity: 0; } 81.82% { stroke-dashoffset: -22; opacity: 1; } 100% { stroke-dashoffset: -22; opacity: 1; } }
+    @keyframes sig-d3 { 0% { stroke-dashoffset: -21; opacity: 1; } 2.05% { stroke-dashoffset: -32; opacity: 1; } 13.14% { stroke-dashoffset: -32; opacity: 1; } 13.18% { stroke-dashoffset: 6; opacity: 1; } 19.32% { stroke-dashoffset: -32; opacity: 1; } 44.95% { stroke-dashoffset: -32; opacity: 1; } 45% { stroke-dashoffset: 6; opacity: 1; } 51.14% { stroke-dashoffset: -32; opacity: 1; } 72.73% { stroke-dashoffset: -32; opacity: 1; } 72.77% { stroke-dashoffset: -21; opacity: 0; } 81.82% { stroke-dashoffset: -21; opacity: 1; } 100% { stroke-dashoffset: -21; opacity: 1; } }
+    @keyframes sig-u3 { 0% { stroke-dashoffset: -21; opacity: 1; } 2.05% { stroke-dashoffset: 6; opacity: 1; } 24.05% { stroke-dashoffset: 6; opacity: 1; } 24.09% { stroke-dashoffset: -32; opacity: 1; } 30.23% { stroke-dashoffset: 6; opacity: 1; } 55.86% { stroke-dashoffset: 6; opacity: 1; } 55.91% { stroke-dashoffset: -32; opacity: 1; } 62.05% { stroke-dashoffset: 6; opacity: 1; } 72.73% { stroke-dashoffset: 6; opacity: 1; } 72.77% { stroke-dashoffset: -21; opacity: 0; } 81.82% { stroke-dashoffset: -21; opacity: 1; } 100% { stroke-dashoffset: -21; opacity: 1; } }
+    @keyframes sig-d4 { 0% { stroke-dashoffset: -12; opacity: 1; } 2.05% { stroke-dashoffset: -32; opacity: 1; } 15.64% { stroke-dashoffset: -32; opacity: 1; } 15.68% { stroke-dashoffset: 6; opacity: 1; } 21.82% { stroke-dashoffset: -32; opacity: 1; } 47.45% { stroke-dashoffset: -32; opacity: 1; } 47.5% { stroke-dashoffset: 6; opacity: 1; } 53.64% { stroke-dashoffset: -32; opacity: 1; } 72.73% { stroke-dashoffset: -32; opacity: 1; } 72.77% { stroke-dashoffset: -12; opacity: 0; } 81.82% { stroke-dashoffset: -12; opacity: 1; } 100% { stroke-dashoffset: -12; opacity: 1; } }
+    @keyframes sig-u4 { 0% { stroke-dashoffset: -12; opacity: 1; } 2.05% { stroke-dashoffset: 6; opacity: 1; } 21.55% { stroke-dashoffset: 6; opacity: 1; } 21.59% { stroke-dashoffset: -32; opacity: 1; } 27.73% { stroke-dashoffset: 6; opacity: 1; } 53.36% { stroke-dashoffset: 6; opacity: 1; } 53.41% { stroke-dashoffset: -32; opacity: 1; } 59.55% { stroke-dashoffset: 6; opacity: 1; } 72.73% { stroke-dashoffset: 6; opacity: 1; } 72.77% { stroke-dashoffset: -12; opacity: 0; } 81.82% { stroke-dashoffset: -12; opacity: 1; } 100% { stroke-dashoffset: -12; opacity: 1; } }
+    @keyframes qubit-0 { 0% { opacity: 1; } 8.86% { opacity: 1; } 11.59% { opacity: 0.3; } 20.23% { opacity: 0.3; } 22.95% { opacity: 1; } 28.18% { opacity: 1; } 30.91% { opacity: 0.3; } 38.41% { opacity: 0.3; } 41.14% { opacity: 1; } 45.23% { opacity: 1; } 47.95% { opacity: 0.3; } 54.32% { opacity: 0.3; } 57.05% { opacity: 1; } 61.14% { opacity: 1; } 63.86% { opacity: 0.3; } 67.95% { opacity: 0.3; } 70.68% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes qubit-1 { 0% { opacity: 0.3; } 12.27% { opacity: 0.3; } 15% { opacity: 1; } 21.36% { opacity: 1; } 24.09% { opacity: 0.3; } 30.45% { opacity: 0.3; } 33.18% { opacity: 1; } 37.27% { opacity: 1; } 40% { opacity: 0.3; } 48.64% { opacity: 0.3; } 51.36% { opacity: 1; } 55.45% { opacity: 1; } 58.18% { opacity: 0.3; } 100% { opacity: 0.3; } }
+    @keyframes qubit-2 { 0% { opacity: 0.3; } 16.82% { opacity: 0.3; } 19.55% { opacity: 1; } 24.77% { opacity: 1; } 27.5% { opacity: 0.3; } 33.86% { opacity: 0.3; } 36.59% { opacity: 1; } 41.82% { opacity: 1; } 44.55% { opacity: 0.3; } 52.05% { opacity: 0.3; } 54.77% { opacity: 1; } 57.73% { opacity: 1; } 60.45% { opacity: 0.3; } 62.27% { opacity: 0.3; } 65% { opacity: 1; } 66.82% { opacity: 1; } 69.55% { opacity: 0.3; } 100% { opacity: 0.3; } }
+    @keyframes result { 0% { opacity: 1; } 5.68%, 67.05% { opacity: 0.25; } 76.14%, 100% { opacity: 1; } }
 
     /* ===============================
        Structured lists: Publications / Talks / Awards
@@ -1010,6 +1058,7 @@
           <div class="news-main-text">Invited talk at Nagoya University</div>
           <div class="news-sub">
             若手研究者向けの量子誤り訂正理論のワークショップで、招待講演をします。
+            <a href="https://sites.google.com/view/qecminiworkshopjp2025/home" class="news-link" target="_blank" rel="noopener noreferrer">Workshop</a>
           </div>
         </div>
       </li>
@@ -1040,6 +1089,7 @@
           <div class="news-main-text">Seminar at ICEPP, UTokyo</div>
           <div class="news-sub">
             東京大学 素粒子物理国際研究センター (ICEPP) のセミナーで、誤り耐性量子計算について講演をします。
+            <a href="https://www.icepp.s.u-tokyo.ac.jp/collaboration/seminar.html" class="news-link" target="_blank" rel="noopener noreferrer">Seminar</a>
           </div>
         </div>
       </li>
@@ -1210,23 +1260,50 @@
           </ul>
         </li>
         <li>
-<svg class="fig" viewBox="0 0 320 200" role="img" aria-label="Quantum phase estimation circuit">
-<path d="M26 26H264M26 64H264M26 102H264M26 168H290"/>
-<path d="M86 102V168M128 64V168M170 26V168"/>
-<path class="dot" d="M83.6 102a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM125.6 64a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM167.6 26a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z"/>
-<path class="box" d="M38 16h20v20h-20zM38 54h20v20h-20zM38 92h20v20h-20zM72 155h28v26h-28zM114 155h28v26h-28zM156 155h28v26h-28zM200 12h46v104h-46zM264 16h26v20h-26zM264 54h26v20h-26zM264 92h26v20h-26z"/>
-<path d="M269 31a8 8 0 0 1 16 0M277 31L283 20M269 69a8 8 0 0 1 16 0M277 69L283 58M269 107a8 8 0 0 1 16 0M277 107L283 96"/>
-<text x="48" y="30.5" text-anchor="middle"><tspan class="i">H</tspan></text>
-<text x="20" y="30" text-anchor="end">|0⟩</text>
-<text x="48" y="68.5" text-anchor="middle"><tspan class="i">H</tspan></text>
-<text x="20" y="68" text-anchor="end">|0⟩</text>
-<text x="48" y="106.5" text-anchor="middle"><tspan class="i">H</tspan></text>
-<text x="20" y="106" text-anchor="end">|0⟩</text>
-<text x="20" y="172" text-anchor="end">|<tspan class="i">ψ</tspan>⟩</text>
-<text x="86" y="172.5" text-anchor="middle"><tspan class="i">U</tspan></text>
-<text x="128" y="172.5" text-anchor="middle"><tspan class="i">U</tspan><tspan dy="-5" font-size="9">2</tspan></text>
-<text x="170" y="172.5" text-anchor="middle"><tspan class="i">U</tspan><tspan dy="-5" font-size="9">4</tspan></text>
-<text x="223" y="68.5" text-anchor="middle">QFT<tspan dy="-4" font-size="9">†</tspan></text>
+<svg class="fig qc" viewBox="0 0 320 200" role="img" aria-label="The number 4294967297 enters a quantum computer and its prime factors 641 and 6700417 come out">
+<path d="M142 131V157M160 131V157"/>
+<path class="lo" d="M148 131V157M154 131V157"/>
+<path class="sig d4" d="M148 131V157"/>
+<path class="sig u4" d="M154 131V157"/>
+<path class="box" d="M136 157h30v30h-30z"/>
+<path class="lo" d="M143 164h16M143 164v16M143 172h16M151 164v16M143 180h16M159 164v16"/>
+<path class="dot q0" d="M141.1 164a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM157.1 172a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM149.1 180a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"/>
+<path class="dot q1" d="M149.1 164a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM141.1 180a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM157.1 180a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"/>
+<path class="dot q2" d="M157.1 164a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM141.1 172a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0zM149.1 172a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"/>
+<path class="box" d="M123 131v3.6a28 4.8 0 0 0 56 0v-3.6z"/>
+<path class="box" d="M123 131a28 4.8 0 1 0 56 0a28 4.8 0 1 0 -56 0z"/>
+<path d="M173.6 105V132.4M128.4 105V132.4"/>
+<path class="lo" d="M137 105V132M142.6 105V132M148.2 105V132M153.8 105V132M159.4 105V132M165 105V132"/>
+<path class="sig d3" d="M137 105V132M142.6 105V132M159.4 105V132M165 105V132"/>
+<path class="sig u3" d="M148.2 105V132M153.8 105V132"/>
+<path class="box" d="M135.5 118.7h3v5h-3zM141.1 118.7h3v5h-3zM157.9 118.7h3v5h-3zM163.5 118.7h3v5h-3z"/>
+<path class="box" d="M116 105v3.6a35 6 0 0 0 70 0v-3.6z"/>
+<path class="box" d="M116 105a35 6 0 1 0 70 0a35 6 0 1 0 -70 0z"/>
+<path d="M179.3 77V106.8M122.7 77V106.8"/>
+<path class="lo" d="M133.5 77V106M140.5 77V106M147.5 77V106M154.5 77V106M161.5 77V106M168.5 77V106"/>
+<path class="sig d2" d="M133.5 77V106M140.5 77V106M161.5 77V106M168.5 77V106"/>
+<path class="sig u2" d="M147.5 77V106M154.5 77V106"/>
+<path class="box" d="M132 92h3v5h-3zM139 92h3v5h-3zM160 92h3v5h-3zM167 92h3v5h-3z"/>
+<path class="box" d="M109 77v3.6a42 7.1 0 0 0 84 0v-3.6z"/>
+<path class="box" d="M109 77a42 7.1 0 1 0 84 0a42 7.1 0 1 0 -84 0z"/>
+<path d="M184.9 48V79.1M117.1 48V79.1"/>
+<path class="lo" d="M130 48V78M138.4 48V78M146.8 48V78M155.2 48V78M163.6 48V78M172 48V78"/>
+<path class="sig d1" d="M130 48V78M138.4 48V78M163.6 48V78M172 48V78"/>
+<path class="sig u1" d="M146.8 48V78M155.2 48V78"/>
+<path class="box" d="M128.5 63.9h3v5h-3zM136.9 63.9h3v5h-3zM162.1 63.9h3v5h-3zM170.5 63.9h3v5h-3z"/>
+<path class="box" d="M102 48v3.6a49 8.3 0 0 0 98 0v-3.6z"/>
+<path class="box" d="M102 48a49 8.3 0 1 0 98 0a49 8.3 0 1 0 -98 0z"/>
+<path d="M190.6 19V50.5M111.4 19V50.5"/>
+<path class="lo" d="M126.5 19V49M136.3 19V49M146.1 19V49M155.9 19V49M165.7 19V49M175.5 19V49"/>
+<path class="sig d0" d="M126.5 19V49M136.3 19V49M165.7 19V49M175.5 19V49"/>
+<path class="sig u0" d="M146.1 19V49M155.9 19V49"/>
+<path class="box" d="M125 35.2h3v5h-3zM134.8 35.2h3v5h-3zM164.2 35.2h3v5h-3zM174 35.2h3v5h-3z"/>
+<path class="box" d="M96 19v3.6a55 9.4 0 0 0 110 0v-3.6z"/>
+<path class="box" d="M96 19a55 9.4 0 1 0 110 0a55 9.4 0 1 0 -110 0z"/>
+<path d="M99 172H126M121.5 168.5L127 172L121.5 175.5"/>
+<path class="res" d="M175 172H202M197.5 168.5L203 172L197.5 175.5"/>
+<text class="num" x="93" y="177.8" text-anchor="end">4294967297</text>
+<text class="num res" x="209" y="177.8" text-anchor="start">641 × 6700417</text>
 </svg>
           <h3 class="research-title"><span class="research-title-en">Quantum algorithms</span> <span class="research-title-ja">量子アルゴリズム</span></h3>
           <ul class="research-links">
@@ -1425,14 +1502,14 @@
           <span class="cv-num">[3]</span>
           <div class="cv-body">
             <div class="cv-title">Fault-tolerant quantum computation with polylogarithmic time and constant space overheads</div>
-            <div class="cv-venue">Quantum Error Correction Theory Workshop for Young Researchers, Nagoya University, Japan, December 17–19, 2025</div>
+            <div class="cv-venue"><a href="https://sites.google.com/view/qecminiworkshopjp2025/home" target="_blank" rel="noopener noreferrer">Quantum Error Correction Theory Workshop for Young Researchers</a>, Nagoya University, Japan, December 17–19, 2025</div>
           </div>
         </li>
         <li class="cv-item">
           <span class="cv-num">[2]</span>
           <div class="cv-body">
             <div class="cv-title">量子 LDPC 符号と量子計算への応用</div>
-            <div class="cv-venue">エクスパンダーグラフの新しい構成手法の確立とその応用 3, 九州大学, 2024年9月9日〜11日</div>
+            <div class="cv-venue"><a href="https://joint.imi.kyushu-u.ac.jp/post-14973/" target="_blank" rel="noopener noreferrer">エクスパンダーグラフの新しい構成手法の確立とその応用 3</a>, 九州大学, 2024年9月9日〜11日</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1454,7 +1531,7 @@
           <div class="cv-body">
             <div class="cv-title">Polylog-time- and constant-space-overhead fault-tolerant quantum computation with quantum low-density parity-check codes</div>
             <div class="cv-authors">Shiro Tamiya, Masato Koashi, Hayata Yamasaki</div>
-            <div class="cv-venue">20th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2025), Bengaluru, India, September 15–19, 2025</div>
+            <div class="cv-venue"><a href="https://tqc.iaqi.org/2025/" target="_blank" rel="noopener noreferrer">20th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2025)</a>, Bengaluru, India, September 15–19, 2025</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1462,7 +1539,7 @@
           <div class="cv-body">
             <div class="cv-title">Polylog-time- and constant-space-overhead fault-tolerant quantum computation with quantum low-density parity-check codes</div>
             <div class="cv-authors">Shiro Tamiya, Masato Koashi, Hayata Yamasaki</div>
-            <div class="cv-venue">7th International Conference on Quantum Error Correction (QEC25), Connecticut, United States, August 11–15, 2025</div>
+            <div class="cv-venue"><a href="https://qec25.yalepages.org/" target="_blank" rel="noopener noreferrer">7th International Conference on Quantum Error Correction (QEC25)</a>, Yale University, USA, August 11–15, 2025</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1470,7 +1547,7 @@
           <div class="cv-body">
             <div class="cv-title">Polylog-time- and constant-space-overhead fault-tolerant quantum computation with quantum low-density parity-check codes</div>
             <div class="cv-authors">Shiro Tamiya, Masato Koashi, Hayata Yamasaki</div>
-            <div class="cv-venue">24th Asian Quantum Information Science Conference (AQIS 2024), Hokkaido University, Japan, August 26–30, 2024</div>
+            <div class="cv-venue"><a href="https://aqis-conf.org/2024/" target="_blank" rel="noopener noreferrer">24th Asian Quantum Information Science Conference (AQIS 2024)</a>, Hokkaido University, Japan, August 26–30, 2024</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1478,7 +1555,7 @@
           <div class="cv-body">
             <div class="cv-title">Quantum coding with random Clifford circuits</div>
             <div class="cv-authors">Shiro Tamiya, Andrew S. Darmawan, Yoshifumi Nakata, Hayata Yamasaki</div>
-            <div class="cv-venue">QEC Workshop 2023, Yukawa Institute for Theoretical Physics (YITP), Kyoto University, Japan, March 20–31, 2023</div>
+            <div class="cv-venue"><a href="https://www.yukawa.kyoto-u.ac.jp/seminar/s53088?lang=en-GB" target="_blank" rel="noopener noreferrer">QEC Workshop 2023</a>, Yukawa Institute for Theoretical Physics (YITP), Kyoto University, Japan, March 20–31, 2023</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1486,7 +1563,7 @@
           <div class="cv-body">
             <div class="cv-title">Stochastic Gradient Line Bayesian Optimization: Reducing Measurement Shots in Optimizing Parameterized Quantum Circuits</div>
             <div class="cv-authors">Hayata Yamasaki, Shiro Tamiya</div>
-            <div class="cv-venue">4th International Workshop on Quantum Resource Estimation (QRE 2022), New York, USA, June 18, 2022</div>
+            <div class="cv-venue"><a href="http://qre2022.quantumresource.org/" target="_blank" rel="noopener noreferrer">4th International Workshop on Quantum Resource Estimation (QRE 2022)</a>, New York, USA, June 18, 2022</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1494,7 +1571,7 @@
           <div class="cv-body">
             <div class="cv-title">Stochastic Gradient Line Bayesian Optimization: Reducing Measurement Shots in Variational Quantum Algorithms</div>
             <div class="cv-authors">Shiro Tamiya, Hayata Yamasaki</div>
-            <div class="cv-venue">APS March Meeting 2022, Chicago, USA, March 14–18, 2022</div>
+            <div class="cv-venue"><a href="https://meetings.aps.org/Meeting/MAR22/Session/A40.10" target="_blank" rel="noopener noreferrer">APS March Meeting 2022</a>, Chicago, USA, March 14–18, 2022</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1502,7 +1579,7 @@
           <div class="cv-body">
             <div class="cv-title">Stochastic Gradient Line Bayesian Optimization: Reducing Measurement Shots in Variational Quantum Algorithms</div>
             <div class="cv-authors">Shiro Tamiya, Hayata Yamasaki</div>
-            <div class="cv-venue">21st Asian Quantum Information Science Conference (AQIS 2021), The University of Tokyo, Japan (Online), September 1–4, 2021</div>
+            <div class="cv-venue"><a href="https://aqis-conf.org/2021/" target="_blank" rel="noopener noreferrer">21st Asian Quantum Information Science Conference (AQIS 2021)</a>, The University of Tokyo, Japan (Online), September 1–4, 2021</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1510,7 +1587,7 @@
           <div class="cv-body">
             <div class="cv-title">Explicit constructions of exact unitary t-designs and applications to higher-order randomized benchmarking</div>
             <div class="cv-authors">Yoshifumi Nakata, Da Zhao, Takayuki Okuda, Eiichi Bannai, Yasunari Suzuki, Shiro Tamiya, Kentaro Heya, Zhiguang Yan, Kun Zuo, Shuhei Tamate, Yutaka Tabuchi, Yasunobu Nakamura</div>
-            <div class="cv-venue">21st Asian Quantum Information Science Conference (AQIS 2021), The University of Tokyo, Japan (Online), September 1–4, 2021</div>
+            <div class="cv-venue"><a href="https://aqis-conf.org/2021/" target="_blank" rel="noopener noreferrer">21st Asian Quantum Information Science Conference (AQIS 2021)</a>, The University of Tokyo, Japan (Online), September 1–4, 2021</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1518,7 +1595,7 @@
           <div class="cv-body">
             <div class="cv-title">Explicit constructions of exact unitary t-designs and applications to higher-order randomized benchmarking</div>
             <div class="cv-authors">Yoshifumi Nakata, Da Zhao, Takayuki Okuda, Eiichi Bannai, Yasunari Suzuki, Shiro Tamiya, Kentaro Heya, Zhiguang Yan, Kun Zuo, Shuhei Tamate, Yutaka Tabuchi, Yasunobu Nakamura</div>
-            <div class="cv-venue">16th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2021), University of Latvia, Riga, Latvia (Online), July 5–8, 2021</div>
+            <div class="cv-venue"><a href="https://tqc2021.lu.lv/" target="_blank" rel="noopener noreferrer">16th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2021)</a>, University of Latvia, Riga, Latvia (Online), July 5–8, 2021</div>
           </div>
         </li>
       </ol>
@@ -1568,7 +1645,7 @@
           <span class="cv-num">[6]</span>
           <div class="cv-body">
             <div class="cv-title">Polylog-time- and constant-space-overhead fault-tolerant quantum computation with quantum low-density parity-check codes</div>
-            <div class="cv-venue">ICEPP seminar, The University of Tokyo, October 9, 2025</div>
+            <div class="cv-venue"><a href="https://www.icepp.s.u-tokyo.ac.jp/collaboration/seminar.html" target="_blank" rel="noopener noreferrer">ICEPP seminar</a>, The University of Tokyo, October 9, 2025</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1589,14 +1666,14 @@
           <span class="cv-num">[3]</span>
           <div class="cv-body">
             <div class="cv-title">Concatenate codes, save qubits</div>
-            <div class="cv-venue">第64回 Q-LEAP 量子 AI セミナー, オンライン, 2024年7月16日</div>
+            <div class="cv-venue"><a href="https://qleap-qai.jp/seminar/guidance/post-2734890.html" target="_blank" rel="noopener noreferrer">第64回 Q-LEAP 量子 AI セミナー</a>, オンライン, 2024年7月16日</div>
           </div>
         </li>
         <li class="cv-item">
           <span class="cv-num">[2]</span>
           <div class="cv-body">
             <div class="cv-title">低オーバーヘッド誤り耐性量子計算</div>
-            <div class="cv-venue">QIH・MS6・Q-LEAP サマースクール 2024, サンライズ九十九里 (講師)</div>
+            <div class="cv-venue"><a href="https://www.qst.go.jp/site/2024qih-ss/2024qih-ss-schedule.html" target="_blank" rel="noopener noreferrer">QIH・MS6・Q-LEAP サマースクール 2024</a>, サンライズ九十九里, 2024年9月2日〜5日 (講師)</div>
           </div>
         </li>
         <li class="cv-item">
@@ -1833,10 +1910,9 @@
         <dt>Links</dt>
         <dd class="contact-links">
           <a href="https://scholar.google.co.jp/citations?user=2JmONA8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <a href="https://arxiv.org/search/?searchtype=author&amp;query=Tamiya%2C+S" target="_blank" rel="noopener noreferrer">arXiv</a>
-          <a href="https://orcid.org/0000-0001-7171-1713" target="_blank" rel="noopener noreferrer">ORCID</a>
           <a href="https://www.linkedin.com/in/shiro-tamiya-3055011a4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://x.com/Shiro_Tamiya" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://researchmap.jp/shirotamiya" target="_blank" rel="noopener noreferrer">researchmap</a>
         </dd>
       </div>
     </dl>
@@ -2008,6 +2084,21 @@
     box.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
+  })();
+
+  /* ===============================
+     Research: the quantum computer runs while it is hovered, or for one round after a tap
+  ================================ */
+  (function () {
+    var fig = document.querySelector('.qc'), end = fig && fig.querySelector('text.res'), over = false;
+    if (!fig || !end) return;
+    var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    function run() { if (!(still && still.matches)) fig.classList.add('run'); }
+    fig.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { over = true; run(); } });
+    fig.addEventListener('pointerleave', function () { over = false; });
+    fig.addEventListener('click', run);
+    /* a round starts and ends on the still picture, so it always stops there */
+    end.addEventListener('animationiteration', function () { if (!over) fig.classList.remove('run'); });
   })();
 
   /* ===============================
